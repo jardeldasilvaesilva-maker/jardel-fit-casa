@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jardel Fit Casa — Glúteos em casa</title>
+<meta name="description" content="Treino de glúteos em casa, guiado passo a passo, com vídeo de demonstração, cronômetro de descanso e histórico no aparelho.">
+<meta name="theme-color" content="#0e130f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --bg:#0e130f; --bg2:#151c16; --card:#1a231b; --card2:#212c22;
+  --txt:#f2f6ef; --mut:#a9b8a6; --lime:#c8f169; --lime2:#9fe870;
+  --coral:#ff7a59; --line:#2c3a2d; --ok:#7ee2a0; --warn:#ffd166;
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;}
+body{max-width:560px;margin:0 auto;padding:0 14px calc(28px + env(safe-area-inset-bottom));}
+h1,h2,h3{margin:0;line-height:1.15}
+p{margin:0}
+button{font-family:inherit;cursor:pointer;border:none}
+img{max-width:100%}
+.oculto{display:none!important}
+
+/* topo */
+.topo{padding:22px 2px 6px}
+.marca{display:flex;align-items:center;gap:12px}
+.marca .logo{width:52px;height:52px;border-radius:14px;flex:0 0 auto}
+.marca h1{font-size:26px;letter-spacing:.2px}
+.marca h1 span{color:var(--lime)}
+.marca .sub{color:var(--mut);font-size:14px;margin-top:2px}
+.resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px}
+.resumo .cx{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px 8px;text-align:center}
+.resumo .num{font-size:24px;font-weight:800;color:var(--lime)}
+.resumo .rot{font-size:12px;color:var(--mut);margin-top:2px}
+
+.aviso-update{background:#26351f;border:1px solid var(--lime2);color:var(--txt);
+  border-radius:var(--radius);padding:14px;margin:14px 0 0;font-size:15px}
+.aviso-update a{color:var(--lime);font-weight:700}
+
+.secao{margin-top:26px}
+.secao>h2{font-size:20px;margin-bottom:4px}
+.secao>.desc{color:var(--mut);font-size:14px;margin-bottom:12px;line-height:1.45}
+
+/* níveis */
+.niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nivel{background:var(--card);border:2px solid var(--line);color:var(--txt);
+  border-radius:var(--radius);padding:14px 6px;text-align:center;min-height:86px}
+.nivel .n-nome{font-weight:800;font-size:16px;display:block}
+.nivel .n-det{color:var(--mut);font-size:12.5px;display:block;margin-top:5px;line-height:1.35}
+.nivel.ativo{border-color:var(--lime);background:#22301d}
+.nivel.ativo .n-nome{color:var(--lime)}
+
+.btn-grande{display:block;width:100%;min-height:64px;border-radius:20px;
+  background:linear-gradient(135deg,var(--lime),var(--lime2));color:#14200f;
+  font-size:20px;font-weight:900;padding:16px;margin-top:16px;
+  box-shadow:0 8px 24px rgba(200,241,105,.18)}
+.btn-grande:active{transform:scale(.985)}
+.btn-sec{display:block;width:100%;min-height:56px;border-radius:18px;margin-top:10px;
+  background:var(--card2);color:var(--txt);border:1px solid var(--line);
+  font-size:17px;font-weight:700;padding:14px}
+.btn-sec:active{transform:scale(.985)}
+
+/* cartões */
+.cartao{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-top:12px}
+.cartao h3{font-size:18px}
+.cartao .meta{color:var(--lime);font-weight:700;font-size:14px;margin-top:4px}
+.cartao .dica{color:var(--mut);font-size:14.5px;line-height:1.5;margin-top:8px}
+.cartao .extra{font-size:14px;line-height:1.5;margin-top:8px;color:var(--txt)}
+.cartao .extra b{color:var(--warn)}
+.num-ex{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
+  border-radius:50%;background:var(--lime);color:#14200f;font-weight:900;font-size:15px;
+  margin-right:9px;vertical-align:-7px}
+
+/* vídeo preguiçoso */
+.video{position:relative;margin-top:12px;border-radius:14px;overflow:hidden;
+  background:#0a0d0a;aspect-ratio:16/9;border:1px solid var(--line)}
+.video img.thumb{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.video .play{position:absolute;inset:0;width:100%;height:100%;background:transparent;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff}
+.video .play .circulo{width:68px;height:68px;border-radius:50%;background:rgba(20,32,15,.82);
+  border:3px solid var(--lime);display:flex;align-items:center;justify-content:center}
+.video .play .circulo svg{margin-left:5px}
+.video .play .rotulo{background:rgba(10,13,10,.85);padding:6px 14px;border-radius:999px;
+  font-size:14px;font-weight:700}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .fallback{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center;
+  background:linear-gradient(160deg,#1d2a1e,#121a13)}
+.video .fallback .fig{animation:balanco 1.6s ease-in-out infinite}
+@keyframes balanco{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.video .fallback p{color:var(--mut);font-size:13.5px;line-height:1.45;max-width:330px}
+.fonte-video{color:var(--mut);font-size:12px;margin-top:6px}
+
+/* listas */
+.lista{list-style:none;margin:10px 0 0;padding:0}
+.lista li{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:13px 14px;margin-top:8px;font-size:15px;line-height:1.45}
+.lista li b{color:var(--lime)}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.dia{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:10px 2px;text-align:center;font-size:11.5px;color:var(--mut);line-height:1.35}
+.dia b{display:block;font-size:13px;color:var(--txt)}
+.dia.treino{border-color:var(--lime2)}
+.dia.treino b{color:var(--lime)}
+.dia.hoje{background:#26351f;outline:2px solid var(--lime)}
+.hist-item{display:flex;justify-content:space-between;gap:10px}
+.hist-item .quando{color:var(--mut);font-size:13px}
+.rodape{color:var(--mut);font-size:12.5px;text-align:center;margin-top:30px;line-height:1.6}
+
+/* modo guiado */
+.guiado-topo{display:flex;align-items:center;gap:10px;padding:18px 0 4px}
+.btn-voltar{background:var(--card2);color:var(--txt);border:1px solid var(--line);
+  border-radius:12px;min-height:48px;padding:0 16px;font-size:15px;font-weight:700}
+.guiado-topo .onde{color:var(--mut);font-size:14px}
+.barra{height:12px;background:var(--card2);border-radius:999px;overflow:hidden;margin:14px 0 6px}
+.barra>div{height:100%;width:0;background:linear-gradient(90deg,var(--lime2),var(--lime));
+  border-radius:999px;transition:width .35s ease}
+.progresso-txt{color:var(--mut);font-size:13px;text-align:right}
+.guiado h2{font-size:27px;margin-top:14px}
+.serie-info{display:flex;gap:10px;margin-top:14px}
+.serie-info .cx{flex:1;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 8px;text-align:center}
+.serie-info .num{font-size:26px;font-weight:900;color:var(--lime)}
+.serie-info .rot{font-size:12.5px;color:var(--mut);margin-top:2px}
+.contador{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+.contador .conta{width:118px;height:118px;border-radius:50%;background:#22301d;
+  border:3px solid var(--lime);color:var(--txt);font-size:15px;font-weight:700;line-height:1.3}
+.contador .conta .n{font-size:38px;font-weight:900;color:var(--lime);display:block}
+.contador .menos{width:56px;height:56px;border-radius:50%;background:var(--card2);
+  color:var(--txt);border:1px solid var(--line);font-size:26px;font-weight:800}
+.pontos{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.ponto{width:16px;height:16px;border-radius:50%;border:2px solid var(--lime2);background:transparent}
+.ponto.feita{background:var(--lime)}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.acoes .btn-sec{margin-top:0}
+
+/* descanso */
+.descanso{text-align:center;padding-top:10px}
+.descanso .relogio{font-size:84px;font-weight:900;color:var(--lime);line-height:1;margin:18px 0 4px;
+  font-variant-numeric:tabular-nums}
+.descanso .proximo{color:var(--mut);font-size:16px;line-height:1.5}
+.opcoes-desc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.opcao-desc{background:var(--card);border:2px solid var(--line);color:var(--txt);
+  border-radius:16px;min-height:58px;font-size:18px;font-weight:800}
+.opcao-desc.ativo{border-color:var(--lime);color:var(--lime);background:#22301d}
+
+/* conclusão */
+.fim{text-align:center;padding-top:34px}
+.fim .trofeu{font-size:74px;line-height:1}
+.fim h2{font-size:30px;margin-top:12px}
+.fim .sub{color:var(--mut);margin-top:8px;font-size:16px;line-height:1.5}
+.fim .resumo{margin-top:22px;text-align:left}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(20px);background:#26351f;color:var(--txt);
+  border:1px solid var(--lime2);border-radius:999px;padding:12px 20px;font-size:15px;
+  font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;
+  max-width:92vw;text-align:center}
+.toast.mostra{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:360px){
+  .marca h1{font-size:23px}
+  .descanso .relogio{font-size:68px}
+  .guiado h2{font-size:24px}
+  .nivel .n-nome{font-size:14.5px}
+}
+
+/* protocolos */
+.busca{width:100%;min-height:56px;border-radius:16px;border:1px solid var(--line);
+  background:var(--card);color:var(--txt);font-size:17px;padding:0 16px;margin-top:4px}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:var(--card);border:2px solid var(--line);color:var(--txt);
+  border-radius:999px;min-height:48px;padding:0 18px;font-size:15px;font-weight:700}
+.chip.ativo{border-color:var(--lime);color:var(--lime);background:#22301d}
+.proto{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-top:12px}
+.proto.sel{border-color:var(--lime);background:#1d2a1e}
+.proto h3{font-size:19px}
+.proto .meta{color:var(--lime);font-weight:700;font-size:13.5px;margin-top:5px;line-height:1.5}
+.proto .desc-p{color:var(--mut);font-size:14.5px;line-height:1.5;margin-top:7px}
+.proto .acoes-p{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.proto .acoes-p button{min-height:54px;border-radius:15px;font-size:16px;font-weight:800}
+.proto .ver{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.proto .comecar-p{background:linear-gradient(135deg,var(--lime),var(--lime2));color:#14200f}
+</style>
+</head>
+<body>
+
+<!-- ============ TELA INICIAL ============ -->
+<main id="tela-inicio">
+  <header class="topo">
+    <div class="marca">
+      <img class="logo" src="icon-192.png" alt="Jardel Fit Casa">
+      <div>
+        <h1>Jardel <span>Fit Casa</span></h1>
+        <p class="sub">Treino em casa para homens e mulheres, sem equipamento</p>
+      </div>
+    </div>
+    <div class="resumo">
+      <div class="cx"><div class="num" id="r-sequencia">0</div><div class="rot">dias seguidos</div></div>
+      <div class="cx"><div class="num" id="r-total">0</div><div class="rot">treinos feitos</div></div>
+      <div class="cx"><div class="num" id="r-semana">0</div><div class="rot">esta semana</div></div>
+    </div>
+    <div class="aviso-update oculto" id="aviso-update"></div>
+  </header>
+
+  <section class="secao">
+    <h2>Seu nível hoje</h2>
+    <p class="desc">Escolha pelo seu condicionamento. Dá para trocar a qualquer momento — o treino se ajusta sozinho.</p>
+    <div class="niveis" id="niveis"></div>
+    <button class="btn-grande" id="btn-comecar">▶ Começar treino guiado</button>
+    <p class="desc" style="margin-top:10px;text-align:center" id="tempo-estimado"></p>
+  </section>
+
+  <section class="secao">
+    <h2>Protocolos para todo mundo</h2>
+    <p class="desc">Todos os protocolos são para <b>homens e mulheres</b>, de qualquer idade adulta e nível — inclusive quem nunca treinou. Sem promessa milagrosa: é constância, no seu ritmo, que traz resultado. Busque ou filtre pelo seu objetivo:</p>
+    <input class="busca" id="busca" type="search" placeholder="Buscar protocolo ou exercício…" aria-label="Buscar protocolo">
+    <div class="filtros" id="filtros"></div>
+    <div id="lista-protocolos"></div>
+    <p class="desc" id="proto-vazio" style="margin-top:14px"></p>
+  </section>
+
+  <section class="secao" id="detalhe-protocolo">
+    <h2 id="detalhe-titulo">Protocolo de Glúteos em Casa</h2>
+    <p class="desc" id="detalhe-desc"></p>
+    <button class="btn-grande" id="btn-comecar-detalhe" style="margin-top:4px">▶ Começar este protocolo</button>
+  </section>
+
+  <section class="secao">
+    <h2>Aquecimento rápido</h2>
+    <p class="desc">Uns 3 minutos para acordar o corpo antes de começar. No treino guiado ele entra primeiro, passo a passo.</p>
+    <div id="aquecimento-video"></div>
+    <ul class="lista" id="aquecimento-lista"></ul>
+  </section>
+
+  <section class="secao">
+    <h2 id="titulo-exercicios">Exercícios do protocolo</h2>
+    <p class="desc">Toque no vídeo para ver a execução certa. Sem internet, o app mostra a ilustração e o passo a passo em texto — nada fica travado.</p>
+    <div id="lista-exercicios"></div>
+  </section>
+
+  <section class="secao">
+    <h2>Plano da semana</h2>
+    <p class="desc">Glúteo precisa de descanso para crescer: treine dia sim, dia não. Nos dias livres, caminhe ou faça mobilidade leve.</p>
+    <div class="semana" id="semana"></div>
+    <ul class="lista">
+      <li><b>Segunda</b> — Corpo Todo em Casa</li>
+      <li><b>Terça</b> — Cardio Leve sem Pular ou caminhada de 20–30 min</li>
+      <li><b>Quarta</b> — Glúteos e Pernas (Protocolo de Glúteos)</li>
+      <li><b>Quinta</b> — Mobilidade e Alongamento</li>
+      <li><b>Sexta</b> — Peito e Braços em Casa (alterne com Pernas e Coxas na semana seguinte)</li>
+      <li><b>Sábado</b> — Express 10 Minutos ou Treino na Cadeira, se estiver sem dor</li>
+      <li><b>Domingo</b> — descanso de verdade</li>
+    </ul>
+  </section>
+
+  <section class="secao">
+    <h2>Cuidados importantes</h2>
+    <ul class="lista">
+      <li><b>Dor não é meta.</b> Ardência no músculo é normal; dor aguda, pontada ou dor na articulação é sinal para parar na hora.</li>
+      <li><b>Lombar:</b> nos exercícios deitado e no quatro apoios, aperte a barriga de leve e não arqueie as costas para subir mais. Quem sobe é o glúteo.</li>
+      <li><b>Joelho:</b> ele acompanha a direção da ponta do pé, sem cair para dentro. Se doer, diminua a descida e segure numa cadeira.</li>
+      <li><b>Respiração:</b> solte o ar no esforço (subindo) e puxe o ar voltando. Nada de prender a respiração.</li>
+      <li>Tem lesão, está grávida ou sente dor que não passa? Fale com um médico ou profissional de educação física antes de treinar.</li>
+    </ul>
+  </section>
+
+  <section class="secao">
+    <h2>Para qualquer pessoa conseguir</h2>
+    <p class="desc">Este treino é de baixo impacto: nada de pular. Feito para quem nunca treinou, está voltando depois de muito tempo ou tem joelho e lombar sensíveis.</p>
+    <ul class="lista">
+      <li><b>Prepare o cantinho:</b> espaço livre, chão que não escorrega e uma <b>cadeira firme, sem rodinhas</b>, encostada na parede para apoiar.</li>
+      <li><b>Apoio é permitido:</b> segurar na cadeira ou na parede não é trapaça — é o jeito certo de começar com segurança.</li>
+      <li><b>Versão fácil em tudo:</b> cada exercício tem uma adaptação mais leve logo abaixo do vídeo. Comece por ela sem vergonha.</li>
+      <li><b>Ritmo de conversa:</b> o esforço certo deixa a respiração mais rápida, mas você ainda consegue falar frases curtas.</li>
+      <li><b>Água por perto:</b> beba um pouco antes, durante os descansos e depois do treino.</li>
+      <li><b>Sem equipamento:</b> só o peso do corpo. Mochila com livros é opcional, só quando ficar fácil.</li>
+    </ul>
+  </section>
+
+  <section class="secao">
+    <h2>Progressão suave, semana a semana</h2>
+    <p class="desc">A recomendação de saúde para adultos é fortalecer os músculos em pelo menos 2 dias por semana e somar caminhadas nos outros dias, chegando aos poucos a 150 minutos semanais de atividade moderada. Aqui o caminho é esse:</p>
+    <ul class="lista">
+      <li><b>Semana 1:</b> nível Iniciante, 2 dias de treino (ex.: segunda e quinta). Meta: criar o hábito, sem sair destruído.</li>
+      <li><b>Semana 2:</b> Iniciante, 3 dias em dias alternados, se não houver dor.</li>
+      <li><b>Semanas 3–4:</b> quando as séries ficarem fáceis, suba para Intermediário ou acrescente 1–2 repetições por série.</li>
+      <li><b>Depois:</b> Avançado só quando o Intermediário estiver confortável por duas semanas seguidas. Um degrau de cada vez.</li>
+      <li><b>Dia de dor muscular forte?</b> Descanse ou só caminhe. Músculo cresce no descanso, não no sofrimento.</li>
+    </ul>
+  </section>
+
+  <section class="secao">
+    <h2>Volta à calma</h2>
+    <p class="desc">No fim do treino guiado, o app te conduz por estes 2 minutos. Não pule: ajuda o corpo a se recuperar.</p>
+    <ul class="lista" id="volta-calma-lista"></ul>
+  </section>
+
+  <section class="secao">
+    <h2>Sinais para parar na hora</h2>
+    <ul class="lista">
+      <li><b>Pare o treino e procure ajuda</b> se sentir dor no peito, falta de ar forte, tontura, enjoo, palpitação ou dor aguda em qualquer articulação.</li>
+      <li>Ardência e cansaço no músculo são esperados; <b>dor pontuda, fisgada ou dormência</b> não são — pare aquele exercício.</li>
+      <li>Está parado há muito tempo, tem doença do coração, pressão alta, diabetes, lesão ou está grávida? <b>Converse com um médico antes de começar.</b></li>
+      <li>Dor que dura mais de 2–3 dias ou volta sempre no mesmo lugar merece avaliação de um profissional de saúde ou de educação física.</li>
+    </ul>
+  </section>
+
+  <section class="secao">
+    <h2>Seu histórico</h2>
+    <p class="desc">Fica salvo neste aparelho, sem conta e sem internet.</p>
+    <div id="historico"></div>
+  </section>
+
+  <p class="rodape">Jardel Fit Casa · criado por Jardel da Silva e Silva<br>
+  Vídeos de demonstração incorporados do YouTube, dos canais de cada autor.</p>
+</main>
+
+<!-- ============ TREINO GUIADO ============ -->
+<main id="tela-guiado" class="guiado oculto">
+  <div class="guiado-topo">
+    <button class="btn-voltar" id="btn-sair">← Sair</button>
+    <span class="onde" id="guiado-onde"></span>
+  </div>
+  <div class="barra"><div id="barra-fill"></div></div>
+  <p class="progresso-txt" id="progresso-txt"></p>
+
+  <!-- etapa: exercício / aquecimento -->
+  <section id="etapa-exercicio">
+    <h2 id="ex-nome"></h2>
+    <div class="serie-info">
+      <div class="cx"><div class="num" id="ex-serie">1</div><div class="rot" id="ex-serie-rot">série</div></div>
+      <div class="cx"><div class="num" id="ex-reps">10–12</div><div class="rot">repetições</div></div>
+    </div>
+    <div id="ex-video"></div>
+    <div class="cartao">
+      <h3>Como fazer</h3>
+      <p class="dica" id="ex-dica"></p>
+      <p class="extra" id="ex-extra"></p>
+    </div>
+    <div class="contador" id="contador">
+      <button class="menos" id="btn-rep-menos" aria-label="Diminuir uma repetição">−</button>
+      <button class="conta" id="btn-rep-mais"><span class="n" id="rep-n">0</span>toque a cada<br>repetição</button>
+      <button class="menos" id="btn-rep-zero" aria-label="Zerar contador" style="font-size:15px;font-weight:700">zerar</button>
+    </div>
+    <div class="pontos" id="pontos"></div>
+    <button class="btn-grande" id="btn-serie-feita">✓ Série feita</button>
+    <div class="acoes">
+      <button class="btn-sec" id="btn-pular-ex">Pular exercício</button>
+      <button class="btn-sec" id="btn-encerrar">Encerrar treino</button>
+    </div>
+  </section>
+
+  <!-- etapa: descanso -->
+  <section id="etapa-descanso" class="descanso oculto">
+    <h2 style="font-size:24px">Descanso</h2>
+    <div class="relogio" id="desc-relogio">1:00</div>
+    <p class="proximo" id="desc-proximo"></p>
+    <div class="opcoes-desc" id="opcoes-desc">
+      <button class="opcao-desc" data-seg="45">45s</button>
+      <button class="opcao-desc" data-seg="60">60s</button>
+      <button class="opcao-desc" data-seg="90">90s</button>
+    </div>
+    <button class="btn-grande" id="btn-pular-desc">Pular descanso →</button>
+    <div class="acoes">
+      <button class="btn-sec" id="btn-desc-pausar">⏸ Pausar</button>
+      <button class="btn-sec" id="btn-desc-mais">+15 segundos</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ CONCLUSÃO ============ -->
+<main id="tela-fim" class="fim oculto">
+  <div class="trofeu">🏆</div>
+  <h2>Treino concluído!</h2>
+  <p class="sub" id="fim-sub"></p>
+  <div class="resumo" id="fim-resumo"></div>
+  <button class="btn-grande" id="btn-compartilhar">Compartilhar resultado</button>
+  <button class="btn-sec" id="btn-voltar-inicio">Voltar ao início</button>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= dados ================= */
+var APP_VERSAO = "fitcasa-1";
+var APK_URL = "https://jardeldasilvaesilva-maker.github.io/jardel-fit-casa/Jardel-Fit-Casa.apk";
+
+var NIVEIS = {
+  iniciante:    { nome:"Iniciante",     series:2, reps:"8–10",  descanso:60, det:"2 séries · 8–10 reps" },
+  intermediario:{ nome:"Intermediário", series:3, reps:"10–12", descanso:60, det:"3 séries · 10–12 reps" },
+  avancado:     { nome:"Avançado",      series:4, reps:"12–15", descanso:45, det:"4 séries · 12–15 reps" }
+};
+
+var AQUECIMENTO = {
+  nome:"Aquecimento",
+  video:"lUoLdCRTymo",
+  fonte:"vídeo: Eathlon (YouTube)",
+  itens:[
+    ["Marcha no lugar","40 segundos, soltando os braços"],
+    ["Círculos com o quadril","30 segundos para cada lado"],
+    ["Agachamento leve","8 repetições devagar, sem peso"],
+    ["Ponte no chão","8 repetições apertando o glúteo no topo"]
+  ]
+};
+
+/* Vídeos: incorporação oficial do YouTube, um por exercício.
+   A miniatura é leve e o player só carrega quando a pessoa toca. */
+var EXERCICIOS = [
+  {
+    nome:"Agachamento Sumô",
+    foco:"Glúteo e parte interna da coxa",
+    video:"biDrqVy8IlI", fonte:"vídeo: TotalPass (YouTube)",
+    dica:"Pés bem afastados, pontas viradas para fora. Desça o quadril reto para baixo, empurrando os joelhos para fora, na direção dos pés. Suba empurrando o chão e aperte o glúteo no final.",
+    semBanco:"Não precisa de banco. Quer mais peso? Segure uma mochila com livros junto ao peito.",
+    cuidado:"Calcanhar sempre no chão. Se o joelho cair para dentro, feche um pouco a base."
+  },
+  {
+    nome:"Afundo",
+    foco:"Glúteo e coxa, uma perna de cada vez",
+    video:"io3KJ3oN5mk", fonte:"vídeo: Leandro Twin (YouTube)",
+    dica:"Dê um passo largo para trás e desça reto, como um elevador, até o joelho de trás quase tocar o chão. Tronco levemente inclinado para frente pega mais glúteo. Faça todas as repetições de um lado, depois troque.",
+    semBanco:"Segure numa parede ou cadeira para equilibrar — vale muito no começo.",
+    cuidado:"Joelho da frente alinhado com o pé, sem cair para dentro. Desça só até onde não doer."
+  },
+  {
+    nome:"Agachamento com Deslocamento Lateral",
+    foco:"Glúteo médio (lateral do quadril) e coxas",
+    video:"1A7N6fVWbcI", fonte:"vídeo: professor Alan (YouTube)",
+    dica:"Pés juntos, dê um passo para o lado e agache empurrando o quadril para trás, braços à frente para equilibrar. Volte juntando os pés e repita para o outro lado, alternando.",
+    semBanco:"Não precisa de banco nem elástico. Passo menor = mais fácil; passo maior = mais difícil.",
+    cuidado:"Pé inteiro no chão, sem levantar o calcanhar. Abdômen firme o tempo todo."
+  },
+  {
+    nome:"Elevação Pélvica no Banco",
+    foco:"Glúteo máximo, o principal do treino",
+    video:"TcGDJPMs2-0", fonte:"vídeo: Leandro Twin (YouTube)",
+    dica:"Costas apoiadas na borda do banco, sofá ou cama firme, pés no chão na largura do quadril. Empurre pelos calcanhares e suba o quadril até o corpo ficar reto, segure 1 segundo apertando o glúteo e desça devagar.",
+    semBanco:"Sem banco: faça a ponte no chão, costas no solo e pés apoiados — funciona do mesmo jeito, só um pouco mais leve.",
+    cuidado:"Queixo levemente para baixo e barriga firme: quem levanta é o glúteo, não a lombar. Pare quando o corpo ficar reto."
+  },
+  {
+    nome:"Elevação Pélvica com Pés no Banco",
+    foco:"Glúteo e posterior da coxa",
+    video:"eSSloIyhHUw", fonte:"vídeo: Girls Gone Strong (YouTube)",
+    dica:"Deitado de costas no chão, calcanhares apoiados no banco, cadeira ou degrau. Empurre os calcanhares para baixo e suba o quadril até ombros, quadril e joelhos formarem uma linha reta. Segure 1 segundo no topo.",
+    semBanco:"Sem banco: apoie os pés na parede bem baixinho, ou faça a ponte no chão com as pernas um pouco mais esticadas.",
+    cuidado:"Se der cãibra atrás da coxa, aproxime o corpo do banco e suba um pouco menos."
+  },
+  {
+    nome:"Glúteos Quatro Apoios Coice",
+    foco:"Glúteo isolado, um lado de cada vez",
+    video:"PuP5RMVGUIU", fonte:"vídeo: Enciclopédia Fitness (YouTube)",
+    dica:"Mãos abaixo dos ombros, joelhos abaixo do quadril, costas retas. Com o joelho dobrado, empurre o teto com a sola do pé até a coxa alinhar com o corpo, aperte o glúteo 1 segundo e desça devagar. Termine um lado, depois troque.",
+    semBanco:"Não precisa de banco. Use uma toalha dobrada embaixo do joelho para não machucar.",
+    cuidado:"Quadril parado, apontando para o chão. Se a lombar arquear, você subiu demais — diminua a altura."
+  }
+];
+
+var SEMANA = [
+  ["Seg","corpo todo",true],["Ter","cardio leve",false],["Qua","glúteos",true],
+  ["Qui","mobilidade",false],["Sex","peito/braços",true],["Sáb","express",false],
+  ["Dom","descanso",false]
+];
+
+/* ================= estado salvo ================= */
+var CHAVE = "jardelfitcasa-v1";
+function carregar(){
+  try{
+    var bruto = localStorage.getItem(CHAVE);
+    if(bruto){ var d = JSON.parse(bruto); if(d && typeof d === "object") return d; }
+  }catch(e){}
+  return { nivel:"iniciante", descanso:60, historico:[] };
+}
+function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(estado)); }catch(e){} }
+var estado = carregar();
+if(!NIVEIS[estado.nivel]) estado.nivel = "iniciante";
+if(!Array.isArray(estado.historico)) estado.historico = [];
+
+/* ================= utilidades ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function hojeISO(d){ d = d || new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function fmtData(iso){ var p = iso.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
+function fmtTempo(seg){ seg = Math.max(0, Math.round(seg));
+  return Math.floor(seg/60)+":"+String(seg%60).padStart(2,"0"); }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("mostra");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("mostra"); }, 2600);
+}
+function vibrar(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+function apitar(){
+  try{
+    var ctx = apitar.ctx || (apitar.ctx = new (window.AudioContext||window.webkitAudioContext)());
+    [0,0.22].forEach(function(atraso){
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 880; o.type = "sine";
+      g.gain.setValueAtTime(0.0001, ctx.currentTime+atraso);
+      g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime+atraso+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+atraso+0.2);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime+atraso); o.stop(ctx.currentTime+atraso+0.25);
+    });
+  }catch(e){}
+}
+
+/* sequência de dias: conta dias seguidos terminando hoje ou ontem */
+function sequenciaDias(historico, hoje){
+  var dias = {};
+  historico.forEach(function(h){ dias[h.data] = true; });
+  var d = new Date(hoje || new Date()); d.setHours(12,0,0,0);
+  if(!dias[hojeISO(d)]){ d.setDate(d.getDate()-1); if(!dias[hojeISO(d)]) return 0; }
+  var n = 0;
+  while(dias[hojeISO(d)]){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function treinosNaSemana(historico, hoje){
+  var d = new Date(hoje || new Date()); d.setHours(12,0,0,0);
+  var volta = (d.getDay()+6)%7; /* segunda = 0 */
+  var seg = new Date(d); seg.setDate(d.getDate()-volta);
+  var ini = hojeISO(seg);
+  return historico.filter(function(h){ return h.data >= ini; }).length;
+}
+
+/* versão fácil de cada exercício: para qualquer pessoa conseguir fazer */
+var FACIL = [
+  "Versão fácil: desça só um pouquinho, segurando no encosto de uma cadeira firme. Sentar e levantar da cadeira também conta como treino.",
+  "Versão fácil: passo bem curtinho para trás, descendo pouco e segurando na parede ou cadeira. Equilíbrio primeiro, força depois.",
+  "Versão fácil: passo pequeno para o lado, sem agachar fundo — só dobre um pouco os joelhos. Segure na parede se precisar.",
+  "Versão fácil: ponte no chão, subindo só até onde for confortável. Sem pressa e sem arquear as costas.",
+  "Versão fácil: pés no chão mesmo (ponte comum) ou num degrau bem baixinho, como um livro grosso no chão.",
+  "Versão fácil: em pé, segurando numa cadeira, leve a perna para trás só um pouquinho, sem dobrar o corpo. Ou deitado de lado, abrindo a perna de cima."
+];
+var VOLTA_CALMA = {
+  nome:"Volta à calma",
+  itens:[
+    ["Respiração lenta","1 minuto: puxe o ar contando até 4, solte contando até 6"],
+    ["Alongar o glúteo","30 segundos de cada lado, sem forçar"],
+    ["Alongar a parte da frente da coxa","30 segundos de cada lado, segurando na parede"],
+    ["Água","Beba um copo de água e descanse — você fez sua parte hoje"]
+  ]
+};
+
+/* ================= vídeo preguiçoso ================= */
+function figuraSVG(){
+  return '<svg class="fig" width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">'
+    + '<circle cx="50" cy="16" r="8" stroke="#c8f169" stroke-width="5"/>'
+    + '<path d="M50 26 L50 52 M50 34 L32 46 M50 34 L68 46 M50 52 L36 78 M50 52 L64 78" '
+    + 'stroke="#c8f169" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function blocoVideo(videoId, titulo, textoFallback){
+  var wrap = document.createElement("div");
+  var box = document.createElement("div"); box.className = "video";
+  var img = document.createElement("img");
+  img.className = "thumb"; img.loading = "lazy"; img.alt = "Vídeo: " + titulo;
+  img.src = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
+  var btn = document.createElement("button");
+  btn.className = "play"; btn.type = "button";
+  btn.setAttribute("aria-label", "Assistir vídeo de " + titulo);
+  btn.innerHTML = '<span class="circulo"><svg width="26" height="26" viewBox="0 0 24 24">'
+    + '<path d="M6 4 L20 12 L6 20 Z" fill="#c8f169"/></svg></span>'
+    + '<span class="rotulo">▶ Ver como faz (vídeo)</span>';
+  function mostrarFallback(motivo){
+    box.innerHTML = '<div class="fallback">' + figuraSVG()
+      + '<p><b style="color:var(--txt)">' + esc(motivo) + '</b><br>' + esc(textoFallback) + '</p></div>';
+  }
+  img.onerror = function(){ mostrarFallback("Sem internet para o vídeo agora."); };
+  btn.onclick = function(){
+    if(navigator.onLine === false){ mostrarFallback("Você está sem internet."); return; }
+    var ifr = document.createElement("iframe");
+    ifr.src = "https://www.youtube-nocookie.com/embed/" + videoId
+      + "?autoplay=1&playsinline=1&rel=0";
+    ifr.title = titulo;
+    ifr.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";
+    ifr.allowFullscreen = true;
+    var carregou = false;
+    ifr.onload = function(){ carregou = true; };
+    box.innerHTML = ""; box.appendChild(ifr);
+    setTimeout(function(){
+      if(!carregou && box.contains(ifr)) mostrarFallback("O vídeo não carregou.");
+    }, 12000);
+  };
+  box.appendChild(img); box.appendChild(btn);
+  wrap.appendChild(box);
+  return wrap;
+}
+
+/* ================= tela inicial ================= */
+function nivelAtual(){ return NIVEIS[estado.nivel]; }
+
+function renderNiveis(){
+  var box = $("niveis"); box.innerHTML = "";
+  Object.keys(NIVEIS).forEach(function(chave){
+    var n = NIVEIS[chave];
+    var b = document.createElement("button");
+    b.className = "nivel" + (estado.nivel === chave ? " ativo" : "");
+    b.innerHTML = '<span class="n-nome">' + esc(n.nome) + '</span>'
+      + '<span class="n-det">' + esc(n.det) + '</span>';
+    b.onclick = function(){
+      estado.nivel = chave; estado.descanso = n.descanso; salvar();
+      renderNiveis(); renderExercicios(); renderEstimativa();
+      toast("Nível " + n.nome + ": " + n.det);
+    };
+    box.appendChild(b);
+  });
+}
+function renderEstimativa(){
+  var n = nivelAtual();
+  var min = Math.round((n.series * EXERCICIOS.length * (45 + n.descanso)) / 60) + 5;
+  $("tempo-estimado").textContent = "Cerca de " + min + " minutos, já contando aquecimento, descansos e volta à calma.";
+}
+function renderResumo(){
+  $("r-sequencia").textContent = sequenciaDias(estado.historico);
+  $("r-total").textContent = estado.historico.length;
+  $("r-semana").textContent = treinosNaSemana(estado.historico);
+}
+function renderAquecimento(){
+  var v = $("aquecimento-video"); v.innerHTML = "";
+  v.appendChild(blocoVideo(AQUECIMENTO.video, "Aquecimento para pernas e glúteos",
+    "Faça a lista abaixo, devagar: marcha no lugar, círculos com o quadril, agachamento leve e ponte no chão."));
+  var f = document.createElement("p"); f.className = "fonte-video";
+  f.textContent = AQUECIMENTO.fonte; v.appendChild(f);
+  $("aquecimento-lista").innerHTML = AQUECIMENTO.itens.map(function(i){
+    return "<li><b>" + esc(i[0]) + "</b> — " + esc(i[1]) + "</li>";
+  }).join("");
+}
+function renderExercicios(){
+  var n = nivelAtual(), box = $("lista-exercicios"); box.innerHTML = "";
+  EXERCICIOS.forEach(function(ex, i){
+    var card = document.createElement("article"); card.className = "cartao";
+    card.innerHTML = '<h3><span class="num-ex">' + (i+1) + '</span>' + esc(ex.nome) + '</h3>'
+      + '<p class="meta">' + n.series + ' séries de ' + n.reps + ' repetições · ' + esc(ex.foco) + '</p>';
+    card.appendChild(blocoVideo(ex.video, ex.nome, ex.dica));
+    var f = document.createElement("p"); f.className = "fonte-video";
+    f.textContent = ex.fonte; card.appendChild(f);
+    var d = document.createElement("div");
+    d.innerHTML = '<p class="dica">' + esc(ex.dica) + '</p>'
+      + '<p class="extra"><b>Sem banco?</b> ' + esc(ex.semBanco) + '</p>'
+      + '<p class="extra"><b>Para qualquer pessoa:</b> ' + esc(FACIL[i]) + '</p>'
+      + '<p class="extra"><b>Cuidado:</b> ' + esc(ex.cuidado) + '</p>';
+    card.appendChild(d);
+    box.appendChild(card);
+  });
+}
+function renderSemana(){
+  var hojeIdx = (new Date().getDay() + 6) % 7;
+  $("semana").innerHTML = SEMANA.map(function(d, i){
+    return '<div class="dia' + (d[2] ? " treino" : "") + (i === hojeIdx ? " hoje" : "") + '">'
+      + "<b>" + d[0] + "</b>" + d[1] + (i === hojeIdx ? "<br>hoje" : "") + "</div>";
+  }).join("");
+}
+function renderHistorico(){
+  var box = $("historico");
+  if(!estado.historico.length){
+    box.innerHTML = '<ul class="lista"><li>Nenhum treino ainda. O primeiro é o mais importante — comece no seu ritmo, nem que seja só o aquecimento e um exercício.</li></ul>';
+    return;
+  }
+  var itens = estado.historico.slice(-8).reverse().map(function(h){
+    return '<li class="hist-item"><span><b>' + fmtData(h.data) + '</b> · '
+      + esc((NIVEIS[h.nivel] || {}).nome || h.nivel) + (h.completo ? "" : " (parcial)")
+      + '</span><span class="quando">' + h.series + ' séries · ' + fmtTempo(h.duracaoSeg) + '</span></li>';
+  }).join("");
+  box.innerHTML = '<ul class="lista">' + itens + "</ul>";
+}
+function renderInicio(){
+  renderResumo(); renderNiveis(); renderEstimativa();
+  renderAquecimento(); renderExercicios(); renderSemana(); renderHistorico();
+}
+
+/* ================= treino guiado ================= */
+var treino = null;      /* estado do treino em andamento */
+var descTimer = null;   /* cronômetro do descanso */
+
+function mostrarTela(id){
+  ["tela-inicio","tela-guiado","tela-fim"].forEach(function(t){
+    $(t).classList.toggle("oculto", t !== id);
+  });
+  window.scrollTo(0,0);
+}
+function totalPassos(){
+  return 1 + seriesDoTreino() * (treino ? treino.exs.length : EXERCICIOS.length) + 1; /* aquec. + séries + volta à calma */
+}
+function passosFeitos(){
+  if(!treino) return 0;
+  return (treino.aquecimentoFeito ? 1 : 0) + treino.seriesFeitas
+    + (treino.fase === "fim" ? 1 : 0);
+}
+function atualizarProgresso(){
+  var feitos = passosFeitos(), total = totalPassos();
+  $("barra-fill").style.width = Math.round(feitos / total * 100) + "%";
+  $("progresso-txt").textContent = feitos + " de " + total + " etapas";
+}
+function pontosSeries(total, feitas){
+  var html = "";
+  for(var i = 0; i < total; i++)
+    html += '<span class="ponto' + (i < feitas ? " feita" : "") + '"></span>';
+  $("pontos").innerHTML = html;
+}
+
+function seriesDoTreino(){
+  var base = nivelAtual().series;
+  if(treino && treino.protocolo && treino.protocolo.seriesMax)
+    return Math.min(base, treino.protocolo.seriesMax);
+  return base;
+}
+function comecarTreino(protocolo){
+  var p = protocolo || protocoloSelecionado();
+  treino = {
+    fase:"aquecimento", exIdx:0, serie:1, reps:0,
+    seriesFeitas:0, aquecimentoFeito:false,
+    inicio:Date.now(), nivel:estado.nivel, salvo:false,
+    protocolo:p, exs:p.exercicios
+  };
+  mostrarTela("tela-guiado");
+  mostrarEtapa();
+}
+function mostrarEtapa(){
+  pararDescanso();
+  $("etapa-descanso").classList.add("oculto");
+  $("etapa-exercicio").classList.remove("oculto");
+  atualizarProgresso();
+  var n = { series: seriesDoTreino(), reps: nivelAtual().reps, nome: nivelAtual().nome };
+  treino.reps = 0; $("rep-n").textContent = "0";
+
+  if(treino.fase === "aquecimento"){
+    $("guiado-onde").textContent = "Antes de começar";
+    $("ex-nome").textContent = "Aquecimento rápido";
+    $("ex-serie").textContent = "3"; $("ex-serie-rot").textContent = "minutos";
+    $("ex-reps").textContent = "leve";
+    var v = $("ex-video"); v.innerHTML = "";
+    v.appendChild(blocoVideo(AQUECIMENTO.video, "Aquecimento",
+      "Marcha no lugar, círculos com o quadril, agachamento leve e ponte no chão, tudo devagar."));
+    $("ex-dica").innerHTML = AQUECIMENTO.itens.map(function(i){
+      return "<b style='color:var(--lime)'>" + esc(i[0]) + "</b> — " + esc(i[1]);
+    }).join("<br>");
+    $("ex-extra").innerHTML = "<b>Respiração:</b> solte o ar no esforço, puxe o ar voltando. Beba um gole de água antes de seguir.";
+    $("contador").classList.add("oculto");
+    pontosSeries(0,0);
+    $("btn-serie-feita").textContent = "✓ Aquecimento feito, bora treinar";
+    $("btn-pular-ex").textContent = "Pular aquecimento";
+    return;
+  }
+  if(treino.fase === "volta-calma"){
+    $("guiado-onde").textContent = "Quase lá";
+    $("ex-nome").textContent = "Volta à calma";
+    $("ex-serie").textContent = "2"; $("ex-serie-rot").textContent = "minutos";
+    $("ex-reps").textContent = "calmo";
+    $("ex-video").innerHTML = "";
+    $("ex-dica").innerHTML = VOLTA_CALMA.itens.map(function(i){
+      return "<b style='color:var(--lime)'>" + esc(i[0]) + "</b> — " + esc(i[1]);
+    }).join("<br>");
+    $("ex-extra").innerHTML = "<b>Você conseguiu.</b> Alongue sem forçar, respire fundo e beba água.";
+    $("contador").classList.add("oculto");
+    pontosSeries(0,0);
+    $("btn-serie-feita").textContent = "🏆 Finalizar treino";
+    $("btn-pular-ex").textContent = "Pular e finalizar";
+    return;
+  }
+  var ex = treino.exs[treino.exIdx];
+  $("guiado-onde").textContent = "Exercício " + (treino.exIdx+1) + " de " + treino.exs.length
+    + " · " + n.nome;
+  $("ex-nome").textContent = ex.nome;
+  $("ex-serie").textContent = treino.serie + " de " + n.series;
+  $("ex-serie-rot").textContent = "série";
+  $("ex-reps").textContent = n.reps;
+  var v2 = $("ex-video"); v2.innerHTML = "";
+  v2.appendChild(blocoVideo(ex.video, ex.nome, ex.dica));
+  $("ex-dica").textContent = ex.dica;
+  $("ex-extra").innerHTML = "<b>Sem banco?</b> " + esc(ex.semBanco)
+    + "<br><b>Para qualquer pessoa:</b> " + esc(ex.facil || "")
+    + "<br><b>Cuidado:</b> " + esc(ex.cuidado);
+  $("contador").classList.remove("oculto");
+  pontosSeries(n.series, treino.serie - 1);
+  $("btn-serie-feita").textContent = "✓ Série feita";
+  $("btn-pular-ex").textContent = "Pular exercício";
+}
+
+function proximaEtapa(){
+  var n = { series: seriesDoTreino() };
+  if(treino.fase === "aquecimento"){
+    treino.aquecimentoFeito = true; treino.fase = "exercicio";
+    treino.exIdx = 0; treino.serie = 1; mostrarEtapa(); return;
+  }
+  if(treino.fase === "volta-calma"){ concluirTreino(true); return; }
+  /* exercício */
+  treino.seriesFeitas++;
+  var ultimoEx = treino.exIdx === treino.exs.length - 1;
+  var ultimaSerie = treino.serie === n.series;
+  if(ultimoEx && ultimaSerie){
+    treino.fase = "volta-calma"; mostrarEtapa(); return;
+  }
+  if(ultimaSerie){ treino.exIdx++; treino.serie = 1; }
+  else treino.serie++;
+  iniciarDescanso();
+}
+function pularExercicio(){
+  if(treino.fase === "aquecimento"){
+    treino.aquecimentoFeito = true; treino.fase = "exercicio";
+    treino.exIdx = 0; treino.serie = 1; mostrarEtapa(); return;
+  }
+  if(treino.fase === "volta-calma"){ concluirTreino(true); return; }
+  var n = { series: seriesDoTreino() };
+  /* séries puladas contam como etapas vencidas no progresso */
+  treino.seriesFeitas += (n.series - treino.serie + 1);
+  if(treino.exIdx === treino.exs.length - 1){
+    treino.fase = "volta-calma"; mostrarEtapa(); return;
+  }
+  treino.exIdx++; treino.serie = 1;
+  toast("Exercício pulado. Sem problema — siga no seu ritmo.");
+  mostrarEtapa();
+}
+
+/* ================= descanso ================= */
+function iniciarDescanso(){
+  $("etapa-exercicio").classList.add("oculto");
+  $("etapa-descanso").classList.remove("oculto");
+  atualizarProgresso();
+  var ex = treino.exs[treino.exIdx];
+  $("desc-proximo").innerHTML = "Respire, solte os ombros e beba um gole de água.<br>"
+    + "A seguir: <b style='color:var(--txt)'>" + esc(ex.nome) + "</b>, série "
+    + treino.serie + " de " + seriesDoTreino() + ".";
+  marcarOpcaoDescanso(estado.descanso);
+  rodarDescanso(estado.descanso);
+}
+function marcarOpcaoDescanso(seg){
+  var botoes = $("opcoes-desc").querySelectorAll(".opcao-desc");
+  botoes.forEach(function(b){
+    b.classList.toggle("ativo", Number(b.getAttribute("data-seg")) === seg);
+  });
+}
+function rodarDescanso(seg){
+  pararDescanso();
+  treino.descRestante = seg;
+  treino.descPausado = false;
+  $("btn-desc-pausar").textContent = "⏸ Pausar";
+  pintarDescanso();
+  treino.descFim = Date.now() + seg * 1000;
+  descTimer = setInterval(function(){
+    if(treino.descPausado) return;
+    treino.descRestante = Math.max(0, Math.round((treino.descFim - Date.now()) / 1000));
+    pintarDescanso();
+    if(treino.descRestante <= 0){
+      pararDescanso(); apitar(); vibrar([180,90,180]);
+      toast("Descanso acabou. Bora!");
+      mostrarEtapa();
+    }
+  }, 250);
+}
+function pintarDescanso(){ $("desc-relogio").textContent = fmtTempo(treino.descRestante); }
+function pararDescanso(){ if(descTimer){ clearInterval(descTimer); descTimer = null; } }
+
+/* ================= conclusão ================= */
+function concluirTreino(completo){
+  pararDescanso();
+  if(!treino.salvo){
+    treino.salvo = true;
+    var dur = Math.round((Date.now() - treino.inicio) / 1000);
+    estado.historico.push({
+      data: hojeISO(), nivel: treino.nivel,
+      series: treino.seriesFeitas, duracaoSeg: dur, completo: !!completo,
+      protocolo: treino.protocolo ? treino.protocolo.nome : "Glúteos em Casa"
+    });
+    salvar();
+    treino.duracaoSeg = dur;
+  }
+  treino.fase = "fim";
+  var seq = sequenciaDias(estado.historico);
+  $("fim-sub").innerHTML = completo
+    ? "Você fez o treino inteiro, do aquecimento à volta à calma. É assim que se constrói o hábito."
+    : "Treino encerrado mais cedo — e tudo bem. O que você fez já conta.";
+  $("fim-resumo").innerHTML =
+    '<div class="cx"><div class="num">' + treino.seriesFeitas + '</div><div class="rot">séries feitas</div></div>'
+    + '<div class="cx"><div class="num">' + fmtTempo(treino.duracaoSeg) + '</div><div class="rot">tempo total</div></div>'
+    + '<div class="cx"><div class="num">' + seq + '</div><div class="rot">dias seguidos</div></div>';
+  mostrarTela("tela-fim");
+  vibrar([120,60,120,60,220]);
+}
+function textoCompartilhar(){
+  var seq = sequenciaDias(estado.historico);
+  return "🏋️ Treino concluído no Jardel Fit Casa: " + (treino.protocolo ? treino.protocolo.nome : "Glúteos em Casa") + "!\n"
+    + "Nível " + (NIVEIS[treino.nivel] || {}).nome + " · "
+    + treino.seriesFeitas + " séries · " + fmtTempo(treino.duracaoSeg)
+    + (seq > 1 ? " · " + seq + " dias seguidos 🔥" : "")
+    + "\nSem equipamento, no meu ritmo. Bora também?";
+}
+function compartilhar(){
+  var texto = textoCompartilhar();
+  if(navigator.share){
+    navigator.share({ title:"Jardel Fit Casa", text:texto }).catch(function(){});
+  }else if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(function(){
+      toast("Resultado copiado. É só colar onde quiser.");
+    }).catch(function(){ toast(texto); });
+  }else toast(texto);
+}
+
+/* ================= atualização ================= */
+function checarAtualizacao(){
+  if(!/^https?:$/.test(location.protocol)) return;
+  fetch("version.json?t=" + Date.now(), { cache:"no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      if(j && j.version && j.version !== APP_VERSAO){
+        var box = $("aviso-update");
+        box.innerHTML = "✨ Tem versão nova do Jardel Fit Casa. "
+          + '<a href="' + esc(j.apkUrl || APK_URL) + '">Baixar o APK atualizado</a>'
+          + ' ou <a href="#" id="link-recarregar">recarregar a página</a>.';
+        box.classList.remove("oculto");
+        var l = $("link-recarregar");
+        if(l) l.onclick = function(e){ e.preventDefault(); location.reload(); };
+      }
+    }).catch(function(){});
+}
+
+/* ================= ligações ================= */
+$("btn-comecar").onclick = function(){ comecarTreino(); };
+$("btn-sair").onclick = function(){
+  pararDescanso(); renderInicio(); mostrarTela("tela-inicio");
+};
+$("btn-serie-feita").onclick = function(){ vibrar(60); proximaEtapa(); };
+$("btn-pular-ex").onclick = pularExercicio;
+$("btn-encerrar").onclick = function(){
+  if(treino.seriesFeitas > 0) concluirTreino(false);
+  else { pararDescanso(); renderInicio(); mostrarTela("tela-inicio"); }
+};
+$("btn-rep-mais").onclick = function(){
+  treino.reps++; $("rep-n").textContent = treino.reps; vibrar(25);
+};
+$("btn-rep-menos").onclick = function(){
+  treino.reps = Math.max(0, treino.reps - 1); $("rep-n").textContent = treino.reps;
+};
+$("btn-rep-zero").onclick = function(){
+  treino.reps = 0; $("rep-n").textContent = "0";
+};
+$("btn-pular-desc").onclick = function(){ pararDescanso(); mostrarEtapa(); };
+$("btn-desc-mais").onclick = function(){
+  treino.descFim += 15000; treino.descRestante += 15; pintarDescanso();
+};
+$("btn-desc-pausar").onclick = function(){
+  treino.descPausado = !treino.descPausado;
+  if(treino.descPausado){
+    treino.descRestante = Math.max(0, Math.round((treino.descFim - Date.now()) / 1000));
+    this.textContent = "▶ Continuar";
+  }else{
+    treino.descFim = Date.now() + treino.descRestante * 1000;
+    this.textContent = "⏸ Pausar";
+  }
+  pintarDescanso();
+};
+$("opcoes-desc").querySelectorAll(".opcao-desc").forEach(function(b){
+  b.onclick = function(){
+    var seg = Number(b.getAttribute("data-seg"));
+    estado.descanso = seg; salvar(); marcarOpcaoDescanso(seg); rodarDescanso(seg);
+  };
+});
+$("btn-compartilhar").onclick = compartilhar;
+$("btn-voltar-inicio").onclick = function(){ renderInicio(); mostrarTela("tela-inicio"); };
+
+$("volta-calma-lista").innerHTML = VOLTA_CALMA.itens.map(function(i){
+  return "<li><b>" + esc(i[0]) + "</b> — " + esc(i[1]) + "</li>";
+}).join("");
+
+/* ================= biblioteca de exercícios e protocolos ================= */
+function ex(nome,foco,video,fonte,dica,facil,cuidado,reps){
+  return {nome:nome,foco:foco,video:video,fonte:fonte,dica:dica,
+    semBanco:"Não precisa de equipamento.",facil:facil,cuidado:cuidado,reps:reps||null};
+}
+var BIB = {
+  sentarLevantar: ex("Sentar e Levantar da Cadeira","Pernas, glúteo e autonomia","KIFRD8CB-S8","vídeo: Enciclopédia Fitness (YouTube)",
+    "Sente na beirada de uma cadeira firme encostada na parede, pés no chão. Incline o tronco um pouco à frente e levante empurrando pelos calcanhares. Sente de volta devagar, sem despencar.",
+    "Use as mãos nos joelhos ou no assento para ajudar, ou coloque uma almofada para a cadeira ficar mais alta.",
+    "Joelhos alinhados com os pés. Se der tontura ao levantar, pare e sente."),
+  miniAgachamento: ex("Mini Agachamento com Apoio","Coxas e glúteo, com segurança","GIz1C3yfE1s","vídeo: demonstração no YouTube",
+    "Em pé na frente da cadeira, segurando no encosto ou na parede. Empurre o quadril para trás e dobre os joelhos só um pouco, como se fosse sentar. Suba apertando o glúteo.",
+    "Desça bem pouquinho no começo. A cadeira atrás é sua rede de segurança.",
+    "Peso no pé inteiro, joelho sem cair para dentro."),
+  flexaoParede: ex("Flexão na Parede","Peito, ombros e braços","EOf3cGIQpA4","vídeo: demonstração no YouTube",
+    "Mãos na parede na altura do peito, pés um passo atrás, corpo reto como uma tábua. Dobre os cotovelos levando o peito em direção à parede e empurre de volta.",
+    "Pés mais perto da parede = mais fácil. Afaste aos poucos conforme ficar forte.",
+    "Barriga firme, sem dobrar o quadril. Cotovelos a uns 45 graus do corpo."),
+  panturrilha: ex("Elevação de Calcanhar","Panturrilha e equilíbrio","k8ipHzKeAkQ","vídeo: demonstração no YouTube",
+    "Segurando numa cadeira ou parede, suba na ponta dos pés o mais alto que conseguir, segure 1 segundo e desça devagar até o calcanhar tocar o chão.",
+    "Sentado: levante só os calcanhares com a ponta dos pés no chão, alternando ou os dois juntos.",
+    "Segure no apoio o tempo todo — aqui o objetivo é força, não testar equilíbrio."),
+  abducaoPe: ex("Abertura de Perna em Pé","Lateral do quadril e equilíbrio","_3KnJJfZrak","vídeo: demonstração no YouTube",
+    "Segurando numa cadeira, abra uma perna para o lado sem inclinar o tronco, até onde for confortável. Volte devagar. Termine um lado, depois troque.",
+    "Abra só um pouquinho, ou faça sentado abrindo os joelhos com os pés no chão.",
+    "Tronco parado e ereto; quem se mexe é só a perna."),
+  marchaApoio: ex("Marcha no Lugar com Apoio","Condicionamento leve, sem impacto","wYesiaDfoHY","vídeo: demonstração no YouTube",
+    "Segurando no encosto da cadeira, marche no lugar levantando um joelho de cada vez, no seu ritmo, respirando bem.",
+    "Levante os joelhos só um pouquinho, ou marche sentado na cadeira.",
+    "Pé pousa macio no chão, sem bater. Ritmo de conversa: dá para falar frases curtas."),
+  extensaoJoelho: ex("Esticar a Perna Sentado","Frente da coxa, sem sair da cadeira","awwy4y3ZNjc","vídeo: demonstração no YouTube",
+    "Sentado ereto na beirada da cadeira, estique uma perna à frente até alinhar com o outro joelho, segure 2 segundos e desça devagar. Alterne as pernas.",
+    "Estique só até metade, sem travar o joelho.",
+    "Sem balançar o tronco. Dor no joelho = diminua o movimento."),
+  marchaSentada: ex("Marcha Sentado na Cadeira","Aquecimento e condicionamento sentado","ln3vfPH_qG4","vídeo: Viva Mais Clube (YouTube)",
+    "Sentado ereto, levante um joelho de cada vez como marchando, balançando os braços junto se conseguir. Ritmo confortável, respirando bem.",
+    "Levante os pés só um pouquinho do chão, alternando devagar.",
+    "Cadeira firme sem rodinhas, encostada na parede."),
+  pranchaJoelhos: ex("Prancha com Joelhos no Chão","Abdômen e core, sem forçar a lombar","qNRqGqESAWU","vídeo: demonstração no YouTube",
+    "Antebraços no chão, cotovelos abaixo dos ombros, joelhos apoiados. Corpo reto da cabeça aos joelhos, barriga firme como se fosse receber um empurrão leve. Respire o tempo todo e segure o tempo da série.",
+    "Faça 10 segundos, descanse 10, repita. Ou apoie as mãos numa parede, inclinado.",
+    "Quadril nem caído nem levantado demais. Pescoço relaxado, olhando para o chão.","20–40 seg"),
+  pranchaLateral: ex("Prancha Lateral com Joelhos","Lateral da cintura e estabilidade","RPr51FgCYbA","vídeo: Smart Fit (YouTube)",
+    "Deitado de lado, antebraço no chão com cotovelo abaixo do ombro, joelhos dobrados. Suba o quadril até o corpo ficar reto da cabeça aos joelhos e segure respirando. Troque de lado.",
+    "Segure só 10 segundos de cada lado no começo.",
+    "Empurre o chão com o antebraço, sem encolher o ombro. Sem prender a respiração.","15–30 seg/lado"),
+  deadBug: ex("Dead Bug (Inseto Morto)","Core profundo, amigo da lombar","zechBkcIMf0","vídeo: demonstração no YouTube",
+    "Deitado de costas, braços para o teto e joelhos dobrados a 90 graus. Desça devagar um braço e a perna contrária, sem deixar a lombar sair do chão. Volte e troque o lado.",
+    "Mova só os braços, ou só uma perna de cada vez com o pé deslizando no chão.",
+    "Cabeça e ombros relaxados no chão — nada de forçar o pescoço. Movimento menor se a lombar arquear."),
+  perdigueiro: ex("Perdigueiro (Bird Dog)","Core, costas e glúteo","ed5K83RtKEA","vídeo: demonstração no YouTube",
+    "Quatro apoios, mãos abaixo dos ombros e joelhos abaixo do quadril. Estenda um braço à frente e a perna contrária para trás, segure 2 segundos sem girar o quadril. Volte e troque.",
+    "Estenda só a perna, ou só o braço, até ganhar firmeza.",
+    "Olhar para o chão, pescoço relaxado. Toalha dobrada sob os joelhos ajuda."),
+  garrafaBiceps: ex("Rosca com Garrafa de Água","Bíceps (frente do braço)","zqep7brnq7w","vídeo: demonstração no YouTube",
+    "Uma garrafa de água em cada mão, cotovelos colados ao corpo. Dobre os braços levando as garrafas em direção aos ombros e desça devagar, contando até 3.",
+    "Garrafa de 500 ml ou meio cheia. Sem garrafa: aperte o músculo sem peso, devagar.",
+    "Sem balançar o tronco. Se balançar, a garrafa está pesada demais."),
+  tricepsCadeira: ex("Tríceps na Cadeira","Parte de trás do braço","HCf97NPYeGY","vídeo: demonstração no YouTube",
+    "Sentado na beirada da cadeira firme, mãos ao lado do quadril segurando a beirada. Deslize o quadril para fora e desça dobrando os cotovelos só um pouco. Empurre de volta.",
+    "Pés bem perto do corpo e descida bem curtinha. Ou faça a flexão na parede no lugar.",
+    "Ombros longe das orelhas. Pare se doer o ombro ou o punho."),
+  desenvolvimento: ex("Desenvolvimento Sentado","Ombros, sentado ou em pé","TsduLWuhlFM","vídeo: demonstração no YouTube",
+    "Sentado ereto, garrafas na altura dos ombros. Empurre para cima até quase esticar os braços e desça devagar até a altura das orelhas.",
+    "Sem garrafa, só o movimento dos braços, ou garrafas bem leves.",
+    "Barriga firme para não arquear a lombar. Sem bater as garrafas no topo."),
+  remada: ex("Remada com Garrafa","Costas e braços","ZRSGpBUVcNw","vídeo: demonstração no YouTube",
+    "Uma mão apoiada na cadeira, tronco inclinado com costas retas. Com a outra mão, puxe a garrafa em direção à cintura apertando as costas e desça devagar. Troque de lado.",
+    "Garrafa leve ou só o movimento, apertando as costas no final.",
+    "Costas retas o tempo todo, sem girar o tronco."),
+  supinoSentado: ex("Empurrar à Frente Sentado","Peito e braços, sentado","m405wp5cD-s","vídeo: demonstração no YouTube",
+    "Sentado ereto, garrafas junto ao peito. Empurre as duas à frente até quase esticar os braços e volte devagar, sem deixar os ombros subirem.",
+    "Sem garrafa, empurre o ar com força controlada, apertando o peito.",
+    "Pés firmes no chão e barriga firme."),
+  cardioMarcha: ex("Marcha Firme no Lugar","Cardio leve, sem pular","JEmWOpnfmiA","vídeo: Limite Certo (YouTube)",
+    "Marche no lugar com energia, balançando os braços, pelo tempo da série. Pé inteiro no chão, sem impacto — perfeito para apartamento.",
+    "Ritmo mais lento e joelhos mais baixos. Segure numa cadeira se precisar.",
+    "Ritmo de conversa. Tontura ou falta de ar forte = pare e sente.","40 seg"),
+  passoLateral: ex("Passo Lateral com Braços","Cardio leve e coordenação","sDSPDeaRTts","vídeo: Agevera Health (YouTube)",
+    "Dê um passo para o lado juntando o outro pé, balançando os braços, e volte para o outro lado. Ritmo contínuo e macio, sem pular.",
+    "Passos curtinhos e braços baixos, segurando numa parede se precisar.",
+    "Joelhos macios, sem travar. Espaço livre dos lados.","40 seg"),
+  joelhoBaixo: ex("Joelho Baixo Alternado","Cardio sem impacto","EC90Vqne0CM","vídeo: Cardio Abdomen (YouTube)",
+    "Levante um joelho de cada vez até uma altura confortável, tocando com a mão contrária se conseguir. Contínuo, sem pular e sem bater o pé.",
+    "Levante só um pouquinho, em ritmo de passeio.",
+    "Tronco ereto, barriga firme. Pare se o joelho doer.","40 seg"),
+  gatoVaca: ex("Gato-Vaca","Mobilidade da coluna","BMdYxIDt5Ys","vídeo: Pausa para um Respiro (YouTube)",
+    "Quatro apoios. Inspirando, afunde levemente as costas e olhe à frente. Expirando, arredonde as costas levando o queixo ao peito. Alterne devagar, no ritmo da respiração.",
+    "Sentado na cadeira: arredonde e abra o peito alternando, com as mãos nos joelhos.",
+    "Movimento pequeno e confortável, sem forçar o pescoço.","8–10 ciclos"),
+  mobilidadeGeral: ex("Mobilidade de Quadril e Tornozelo","Soltar quadril, tornozelo e coluna","WYk91Cjgdvs","vídeo: Lucas Ramos (YouTube)",
+    "Siga os movimentos do vídeo no seu ritmo: círculos e balanços suaves de quadril e tornozelo, sempre com apoio por perto. Sem dor, só soltando o corpo.",
+    "Faça sentado na cadeira os movimentos que der, em amplitude pequena.",
+    "Apoio sempre ao alcance da mão. Alongar não é doer.","1–2 min"),
+  alongamentoGeral: ex("Alongamento Geral Guiado","Flexibilidade para todo o corpo","e0I4dhMMx54","vídeo: demonstração no YouTube",
+    "Siga a sequência do vídeo respirando fundo em cada posição, sem forçar. Sinta alongar, nunca doer.",
+    "Amplitude menor em tudo e apoio na cadeira quando precisar.",
+    "Sem balançar para forçar. Respiração lenta o tempo todo.","2–3 min")
+};
+var GLUTEOS = EXERCICIOS.map(function(e,i){
+  var c = {}; for(var k in e) c[k]=e[k]; c.facil = FACIL[i]; return c;
+});
+var PROTOCOLOS = [
+  {id:"gluteos", nome:"Protocolo de Glúteos em Casa", objetivo:"forca", tempo:20, impacto:"baixo",
+   desc:"O protocolo base: 6 exercícios para glúteos e pernas, para homens e mulheres, com ou sem banco.",
+   exercicios:GLUTEOS},
+  {id:"corpo-todo", nome:"Corpo Todo em Casa", objetivo:"forca", tempo:25, impacto:"baixo",
+   desc:"Um treino completo para o corpo inteiro: pernas, peito, costas, panturrilha e core. Ótimo para 2–3 dias por semana.",
+   exercicios:[BIB.sentarLevantar,BIB.flexaoParede,GLUTEOS[3],BIB.remada,BIB.panturrilha,BIB.perdigueiro]},
+  {id:"pernas", nome:"Pernas e Coxas", objetivo:"forca", tempo:25, impacto:"baixo",
+   desc:"Força para coxas, glúteos e panturrilhas com apoio sempre por perto. Sem pular, sem equipamento.",
+   exercicios:[BIB.miniAgachamento,GLUTEOS[1],GLUTEOS[0],GLUTEOS[2],BIB.abducaoPe,BIB.panturrilha]},
+  {id:"core", nome:"Abdômen e Core", objetivo:"forca", tempo:15, impacto:"baixo",
+   desc:"Core forte sem forçar lombar nem pescoço: nada de abdominal tradicional puxando a cabeça.",
+   exercicios:[BIB.deadBug,BIB.pranchaJoelhos,BIB.perdigueiro,BIB.pranchaLateral,GLUTEOS[4]]},
+  {id:"peito-bracos", nome:"Peito e Braços em Casa", objetivo:"forca", tempo:20, impacto:"baixo",
+   desc:"Peito, ombros, bíceps, tríceps e costas usando parede, cadeira e garrafas de água opcionais.",
+   exercicios:[BIB.flexaoParede,BIB.garrafaBiceps,BIB.tricepsCadeira,BIB.desenvolvimento,BIB.remada,BIB.supinoSentado]},
+  {id:"cardio", nome:"Cardio Leve sem Pular", objetivo:"condicionamento", tempo:15, impacto:"baixo",
+   desc:"Condicionamento de baixo impacto para apartamento: sem pular, sem barulho, joelho protegido.",
+   exercicios:[BIB.cardioMarcha,BIB.passoLateral,BIB.joelhoBaixo,BIB.marchaApoio,BIB.panturrilha]},
+  {id:"mobilidade", nome:"Mobilidade e Alongamento", objetivo:"mobilidade", tempo:15, impacto:"baixo",
+   desc:"Soltar coluna, quadril e tornozelos e alongar o corpo todo. Perfeito para dias de descanso ativo.",
+   exercicios:[BIB.gatoVaca,BIB.mobilidadeGeral,BIB.alongamentoGeral,BIB.perdigueiro,BIB.abducaoPe]},
+  {id:"cadeira", nome:"Treino na Cadeira", objetivo:"comecar", tempo:15, impacto:"baixo",
+   desc:"Para quem tem dificuldade de ficar em pé ou está começando do zero: quase tudo sentado, com segurança.",
+   exercicios:[BIB.marchaSentada,BIB.extensaoJoelho,BIB.sentarLevantar,BIB.supinoSentado,BIB.desenvolvimento,BIB.panturrilha]},
+  {id:"express", nome:"Express 10 Minutos", objetivo:"comecar", tempo:10, impacto:"baixo", seriesMax:2,
+   desc:"Pouco tempo? Cinco exercícios essenciais, séries curtas e direto ao ponto. Melhor 10 minutos feitos que 1 hora adiada.",
+   exercicios:[BIB.sentarLevantar,BIB.flexaoParede,GLUTEOS[0],BIB.pranchaJoelhos,BIB.marchaApoio]}
+];
+var filtroAtual = "todos";
+var protocoloAtualId = "gluteos";
+function protocoloSelecionado(){
+  for(var i=0;i<PROTOCOLOS.length;i++)
+    if(PROTOCOLOS[i].id===protocoloAtualId) return PROTOCOLOS[i];
+  return PROTOCOLOS[0];
+}
+var FILTROS = [
+  ["todos","Todos"],["forca","Força"],["condicionamento","Condicionamento"],
+  ["mobilidade","Mobilidade"],["comecar","Começar do zero"],
+  ["rapido","Até 15 min"],["baixo","Baixo impacto"]
+];
+function renderFiltros(){
+  var box=$("filtros"); box.innerHTML="";
+  FILTROS.forEach(function(f){
+    var b=document.createElement("button");
+    b.className="chip"+(filtroAtual===f[0]?" ativo":"");
+    b.textContent=f[1];
+    b.onclick=function(){ filtroAtual=f[0]; renderFiltros(); renderProtocolos(); };
+    box.appendChild(b);
+  });
+}
+function passaFiltro(p){
+  if(filtroAtual==="todos") return true;
+  if(filtroAtual==="rapido") return p.tempo<=15;
+  if(filtroAtual==="baixo") return p.impacto==="baixo";
+  return p.objetivo===filtroAtual;
+}
+function renderProtocolos(){
+  var busca=($("busca").value||"").toLowerCase().trim();
+  var box=$("lista-protocolos"); box.innerHTML="";
+  var visiveis=0;
+  PROTOCOLOS.forEach(function(p){
+    var texto=(p.nome+" "+p.desc+" "+p.exercicios.map(function(e){return e.nome;}).join(" ")).toLowerCase();
+    if(!passaFiltro(p)) return;
+    if(busca && texto.indexOf(busca)<0) return;
+    visiveis++;
+    var card=document.createElement("article");
+    card.className="proto"+(p.id===protocoloAtualId?" sel":"");
+    var rotObj={forca:"Força",condicionamento:"Condicionamento",mobilidade:"Mobilidade",comecar:"Começar do zero"}[p.objetivo];
+    card.innerHTML="<h3>"+esc(p.nome)+"</h3>"
+      +'<p class="meta">'+rotObj+" · ±"+p.tempo+" min · baixo impacto · "
+      +p.exercicios.length+" exercícios · homens e mulheres</p>"
+      +'<p class="desc-p">'+esc(p.desc)+"</p>";
+    var acoes=document.createElement("div"); acoes.className="acoes-p";
+    var ver=document.createElement("button"); ver.className="ver"; ver.textContent="Ver exercícios";
+    ver.onclick=function(){ selecionarProtocolo(p.id,true); };
+    var com=document.createElement("button"); com.className="comecar-p"; com.textContent="▶ Começar";
+    com.onclick=function(){ selecionarProtocolo(p.id,false); comecarTreino(p); };
+    acoes.appendChild(ver); acoes.appendChild(com); card.appendChild(acoes);
+    box.appendChild(card);
+  });
+  $("proto-vazio").textContent = visiveis ? "" :
+    "Nenhum protocolo com esse filtro. Toque em “Todos” para ver a lista completa.";
+}
+function selecionarProtocolo(id, rolar){
+  protocoloAtualId=id;
+  renderProtocolos(); renderExercicios(); renderEstimativa();
+  if(rolar) $("detalhe-protocolo").scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* detalhe do protocolo selecionado (substitui a lista fixa de glúteos) */
+renderExercicios = function(){
+  var p=protocoloSelecionado(), n=nivelAtual();
+  var series=p.seriesMax?Math.min(n.series,p.seriesMax):n.series;
+  $("detalhe-titulo").textContent=p.nome;
+  $("detalhe-desc").textContent=p.desc+" Para homens e mulheres, no seu nível: "
+    +series+" séries por exercício. Toque no vídeo para ver a execução; sem internet, "
+    +"o app mostra a ilustração e o passo a passo.";
+  $("titulo-exercicios").textContent="Exercícios — "+p.nome;
+  var box=$("lista-exercicios"); box.innerHTML="";
+  p.exercicios.forEach(function(ex,i){
+    var card=document.createElement("article"); card.className="cartao";
+    card.innerHTML='<h3><span class="num-ex">'+(i+1)+"</span>"+esc(ex.nome)+"</h3>"
+      +'<p class="meta">'+series+" séries de "+(ex.reps||n.reps+" repetições")+" · "+esc(ex.foco)+"</p>";
+    card.appendChild(blocoVideo(ex.video,ex.nome,ex.dica));
+    var f=document.createElement("p"); f.className="fonte-video";
+    f.textContent=ex.fonte; card.appendChild(f);
+    var d=document.createElement("div");
+    d.innerHTML='<p class="dica">'+esc(ex.dica)+"</p>"
+      +'<p class="extra"><b>Para qualquer pessoa:</b> '+esc(ex.facil||"")+"</p>"
+      +'<p class="extra"><b>Cuidado:</b> '+esc(ex.cuidado)+"</p>";
+    card.appendChild(d); box.appendChild(card);
+  });
+};
+renderEstimativa = function(){
+  var p=protocoloSelecionado(), n=nivelAtual();
+  var series=p.seriesMax?Math.min(n.series,p.seriesMax):n.series;
+  var min=Math.round((series*p.exercicios.length*(45+n.descanso))/60)+5;
+  $("tempo-estimado").textContent=p.nome+": cerca de "+min
+    +" minutos no nível "+n.nome+", com aquecimento, descansos e volta à calma.";
+};
+/* reps próprias do exercício (tempo) no guiado */
+var _mostrarEtapa = mostrarEtapa;
+mostrarEtapa = function(){
+  _mostrarEtapa();
+  if(treino && treino.fase==="exercicio"){
+    var ex=treino.exs[treino.exIdx];
+    if(ex.reps) $("ex-reps").textContent=ex.reps;
+  }
+};
+$("busca").addEventListener("input",renderProtocolos);
+$("btn-comecar-detalhe").onclick=function(){ comecarTreino(); };
+var _renderInicio = renderInicio;
+renderInicio = function(){ _renderInicio(); renderFiltros(); renderProtocolos(); };
+
+
+renderInicio();
+checarAtualizacao();
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register("sw.js").catch(function(){});
+}
+</script>
+</body>
+</html>
