@@ -225,6 +225,45 @@ img{max-width:100%}
 .habito .caixa{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:2px solid var(--lime2);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#14200f}
 .habito.feito .caixa{background:var(--lime)}
 .foto-progresso{width:100%;border-radius:16px;margin-top:12px;border:1px solid var(--line)}
+
+/* fitcasa-3: dupla, 5 min, calendário, proteína, manhã, silencioso, postura, recomeço, resumo */
+.rapidos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rapido{background:var(--card);border:2px solid var(--line);color:var(--txt);border-radius:18px;min-height:92px;padding:14px 10px;text-align:left}
+.rapido b{display:block;font-size:17px;line-height:1.25}
+.rapido span{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:5px}
+.rapido.destaque{border-color:var(--lime);background:#22301d}
+.rapido.destaque b{color:var(--lime)}
+.recomeco{background:linear-gradient(160deg,#2c2a1c,#1a231b);border:2px solid var(--warn);border-radius:22px;padding:18px;margin-top:14px}
+.recomeco h2{font-size:23px}.recomeco p{color:var(--mut);line-height:1.5;margin-top:7px;font-size:15px}
+.modo-dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.modo-dupla button{background:var(--card);border:2px solid var(--line);color:var(--txt);border-radius:16px;min-height:62px;font-size:17px;font-weight:800;padding:10px}
+.modo-dupla button.ativo{border-color:var(--coral);background:#33241e;color:#ffb59d}
+.nomes-dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.nomes-dupla label{color:var(--mut);font-size:13px;font-weight:700}
+.nomes-dupla input{width:100%;min-height:56px;margin-top:5px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:17px;font-weight:700;padding:0 12px}
+.vez-dupla{background:#33241e;border:2px solid var(--coral);border-radius:18px;padding:14px;margin-top:14px;text-align:center}
+.vez-dupla .vez{font-size:24px;font-weight:900;color:#ffb59d}
+.vez-dupla .placar{color:var(--mut);font-size:15px;margin-top:5px;line-height:1.45}
+.cal-topo{display:flex;align-items:center;gap:10px;margin-top:12px}
+.cal-topo h3{flex:1;text-align:center;font-size:19px;text-transform:capitalize}
+.cal-nav{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:12px;min-width:52px;min-height:52px;font-size:22px;font-weight:900}
+.cal-nav:disabled{opacity:.35}
+.cal-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cal-cab{text-align:center;color:var(--mut);font-size:12px;font-weight:800;padding:4px 0}
+.cal-dia{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--mut);font-size:15px;font-weight:700}
+.cal-dia.treinou{background:var(--lime);color:#14200f;border-color:var(--lime);font-weight:900}
+.cal-dia.hoje{outline:3px solid var(--coral);outline-offset:-3px}
+.cal-dia.vazio{background:transparent;border-color:transparent}
+.cal-dia.futuro{opacity:.45}
+.proteina-linha{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.proteina-linha label{color:var(--mut);font-size:13px;font-weight:700}
+.proteina-linha input{width:100%;min-height:60px;margin-top:5px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:22px;font-weight:800;padding:0 12px}
+.proteina-linha .btn-grande{margin-top:22px;min-height:60px}
+.check-linha{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;font-size:16px;line-height:1.4;width:100%;color:var(--txt);text-align:left}
+.check-linha .caixa{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:2px solid var(--lime2);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#14200f}
+.check-linha.feito .caixa{background:var(--lime)}
+.resumo-semana-img{width:100%;border-radius:16px;margin-top:12px;border:1px solid var(--line)}
+@media(max-width:360px){.rapido b{font-size:15px}.vez-dupla .vez{font-size:21px}}
 </style>
 </head>
 <body>
@@ -255,6 +294,23 @@ img{max-width:100%}
     <button class="btn-grande" id="btn-hoje">▶ Começar o treino de hoje</button>
   </section>
 
+  <section class="recomeco oculto" id="card-recomeco" aria-label="Recomeço leve">
+    <h2>Que bom te ver de volta 🌿</h2>
+    <p id="recomeco-desc"></p>
+    <button class="btn-grande" id="btn-recomeco">▶ Recomeçar leve, sem culpa</button>
+  </section>
+
+  <section class="secao" id="secao-rapidos">
+    <h2>Para o seu momento</h2>
+    <p class="desc">Atalhos de um toque, sem procurar na lista.</p>
+    <div class="rapidos">
+      <button class="rapido destaque" id="btn-cinco"><b>⏱️ Só 5 minutos</b><span>Dia corrido: guiado curtinho que conta para a sequência.</span></button>
+      <button class="rapido" id="btn-manha"><b>🌅 Alongamento da manhã</b><span>Ao acordar, uns 3 minutos para soltar o corpo.</span></button>
+      <button class="rapido" id="btn-silencioso"><b>🤫 Sem acordar ninguém</b><span>Sem pulo, sem barulho e sem apito no descanso.</span></button>
+      <button class="rapido" id="btn-postura"><b>🪑 Postura e coluna</b><span>Para quem trabalha sentado o dia todo.</span></button>
+    </div>
+  </section>
+
   <section class="secao" id="secao-dor">
     <h2>Estou com dor hoje</h2>
     <p class="desc">Marque onde dói. No treino guiado, o app troca os exercícios que forçam essa parte por opções mais seguras e avisa na tela. Dor aguda ou que não passa: pare e procure um profissional.</p>
@@ -274,6 +330,32 @@ img{max-width:100%}
     <p class="status-box" id="desafio-status"></p>
     <button class="btn-grande" id="btn-desafio">▶ Começar o desafio</button>
     <button class="btn-sec oculto" id="btn-desafio-reiniciar">Recomeçar o desafio do dia 1</button>
+  </section>
+
+  <section class="secao" id="secao-dupla">
+    <h2>Treino em dupla / casal</h2>
+    <p class="desc">Duas pessoas, um aparelho: o app mostra de quem é a vez a cada série e conta as séries dos dois. No modo solo, nada muda.</p>
+    <div class="modo-dupla">
+      <button id="btn-modo-solo">👤 Solo</button>
+      <button id="btn-modo-dupla">👥 Em dupla</button>
+    </div>
+    <div class="nomes-dupla oculto" id="nomes-dupla">
+      <label>Pessoa 1<input id="nome-dupla-1" type="text" maxlength="24" placeholder="Pessoa 1"></label>
+      <label>Pessoa 2<input id="nome-dupla-2" type="text" maxlength="24" placeholder="Pessoa 2"></label>
+    </div>
+    <p class="status-box" id="dupla-status"></p>
+  </section>
+
+  <section class="secao" id="secao-calendario">
+    <h2>Calendário de constância</h2>
+    <p class="desc">Os dias pintados são os dias em que você treinou. Ver a sequência crescer é o que segura o hábito.</p>
+    <div class="cal-topo">
+      <button class="cal-nav" id="btn-cal-antes" aria-label="Mês anterior">‹</button>
+      <h3 id="cal-titulo"></h3>
+      <button class="cal-nav" id="btn-cal-depois" aria-label="Mês seguinte">›</button>
+    </div>
+    <div class="cal-grade" id="cal-grade"></div>
+    <p class="status-box" id="cal-status"></p>
   </section>
 
 
@@ -330,6 +412,26 @@ img{max-width:100%}
     <div id="foto-box"></div>
   </section>
 
+  <section class="secao" id="secao-proteina">
+    <h2>Guia de proteína simples</h2>
+    <p class="desc">Proteína é o tijolo do músculo. Informe seu peso e veja uma <b>faixa de referência geral</b> para quem treina — não é prescrição nem dieta. Quem tem problema nos rins ou outra doença deve falar com médico ou nutricionista antes de aumentar a proteína.</p>
+    <div class="proteina-linha">
+      <label>Seu peso (kg)<input id="proteina-peso" type="number" inputmode="decimal" step="0.5" min="20" max="300" placeholder="ex.: 70"></label>
+      <button class="btn-grande" id="btn-proteina">Calcular</button>
+    </div>
+    <p class="status-box" id="proteina-resultado"></p>
+    <ul class="lista">
+      <li><b>1 ovo</b> — ±6 g de proteína</li>
+      <li><b>100 g de frango</b> (um filé pequeno) — ±31 g</li>
+      <li><b>1 xícara de feijão cozido</b> — ±15 g</li>
+      <li><b>1 copo de leite (200 ml)</b> — ±7 g</li>
+      <li><b>1 lata de sardinha</b> — ±20–25 g</li>
+      <li><b>100 g de carne</b> — ±26 g</li>
+      <li><b>1 pote de iogurte</b> — ±8–10 g</li>
+    </ul>
+    <p class="status-box" id="proteina-exemplo"></p>
+  </section>
+
   <section class="secao" id="secao-lembrete">
     <h2>Lembrete de treino</h2>
     <p class="desc">Escolha o horário. Ao ativar, o app pede permissão de notificação só nesse momento.</p>
@@ -337,6 +439,7 @@ img{max-width:100%}
       <input class="hora-input" id="lembrete-hora" type="time" value="07:00" aria-label="Horário do lembrete">
       <button class="btn-sec" id="btn-lembrete">Ativar lembrete</button>
     </div>
+    <button class="check-linha" id="btn-lembrete-manha"><span class="caixa"></span><span><b>🌅 Ligar ao alongamento da manhã</b><br><small style="color:var(--mut)">O lembrete chama para o alongamento de 3 minutos ao acordar.</small></span></button>
     <p class="status-box" id="lembrete-status"></p>
   </section>
 
@@ -345,6 +448,12 @@ img{max-width:100%}
     <p class="desc">Mande o Jardel Fit Casa para família e amigos: treino em casa, sem equipamento, para homens e mulheres.</p>
     <button class="btn-grande" id="btn-compartilhar-app">💬 Compartilhar no WhatsApp</button>
     <button class="btn-sec" id="btn-copiar-app">Copiar texto e links</button>
+    <h3 style="margin-top:22px;font-size:18px">Resumo da minha semana</h3>
+    <p class="desc" id="resumo-semana-status" style="margin-top:6px"></p>
+    <button class="btn-sec" id="btn-resumo-semana">💬 Compartilhar resumo da semana</button>
+    <button class="btn-sec" id="btn-resumo-copiar">Copiar resumo da semana</button>
+    <button class="btn-sec" id="btn-resumo-imagem">🖼️ Gerar imagem da semana</button>
+    <div id="resumo-semana-box"></div>
   </section>
 
   <section class="secao">
@@ -471,6 +580,7 @@ img{max-width:100%}
 
   <!-- etapa: exercício / aquecimento -->
   <section id="etapa-exercicio">
+    <div class="vez-dupla oculto" id="vez-dupla"></div>
     <h2 id="ex-nome"></h2>
     <div class="aviso-troca oculto" id="aviso-troca"></div>
     <div class="serie-info">
@@ -529,7 +639,7 @@ img{max-width:100%}
 <script>
 "use strict";
 /* ================= dados ================= */
-var APP_VERSAO = "fitcasa-2";
+var APP_VERSAO = "fitcasa-3";
 var APK_URL = "https://jardeldasilvaesilva-maker.github.io/jardel-fit-casa/Jardel-Fit-Casa.apk";
 
 var NIVEIS = {
@@ -807,7 +917,9 @@ function renderHistorico(){
   }
   var itens = estado.historico.slice(-8).reverse().map(function(h){
     return '<li class="hist-item"><span><b>' + fmtData(h.data) + '</b> · '
+      + esc(h.protocolo || "Treino") + ' · '
       + esc((NIVEIS[h.nivel] || {}).nome || h.nivel) + (h.completo ? "" : " (parcial)")
+      + (h.dupla ? ' · 👥 ' + esc((h.nomesDupla || []).join(" e ")) : "")
       + '</span><span class="quando">' + h.series + ' séries · ' + fmtTempo(h.duracaoSeg) + '</span></li>';
   }).join("");
   box.innerHTML = '<ul class="lista">' + itens + "</ul>";
@@ -1797,6 +1909,483 @@ renderInicio = function(){
 var _concluirTreino2 = concluirTreino;
 concluirTreino = function(completo){
   _concluirTreino2(completo); renderProgressao();
+};
+
+/* ================= fitcasa-3: dupla, 5 min, calendário, proteína,
+   manhã, silencioso, postura, recomeço, resumo da semana ================= */
+if(!estado.dupla || typeof estado.dupla !== "object")
+  estado.dupla = { ativo:false, nomes:["Pessoa 1","Pessoa 2"] };
+if(!Array.isArray(estado.dupla.nomes) || estado.dupla.nomes.length < 2)
+  estado.dupla.nomes = ["Pessoa 1","Pessoa 2"];
+if(typeof estado.lembrete.manha !== "boolean") estado.lembrete.manha = false;
+
+function cloneEx(base, reps, dicaExtra){
+  var c = {}; for(var k in base) c[k] = base[k];
+  if(reps) c.reps = reps;
+  if(dicaExtra) c.dica = dicaExtra;
+  return c;
+}
+/* protocolos novos (vídeos reaproveitados, continuam preguiçosos) */
+PROTOCOLOS.push(
+  {id:"cinco-minutos", nome:"Só 5 Minutos", objetivo:"comecar", tempo:5, impacto:"baixo",
+   seriesMax:1, curto:true, descansoSeg:20,
+   desc:"Para o dia corrido: 5 exercícios essenciais, 1 série de cada, descanso curtinho. Conta para a sequência e para o desafio — melhor 5 minutos feitos que o dia perdido.",
+   exercicios:[BIB.sentarLevantar,BIB.flexaoParede,BIB.panturrilha,BIB.pranchaJoelhos,BIB.marchaApoio]},
+  {id:"manha", nome:"Alongamento da Manhã", objetivo:"mobilidade", tempo:3, impacto:"baixo",
+   seriesMax:1, curto:true, descansoSeg:10,
+   desc:"Ao acordar, uns 3 minutos para soltar coluna, quadril e corpo todo, respirando fundo. Sem forçar: é para despertar, não para treinar pesado.",
+   exercicios:[
+     cloneEx(BIB.gatoVaca,"40 seg","Quatro apoios ou sentado na beirada da cama: arredonde e abra as costas devagar, no ritmo da respiração. Acorde a coluna sem pressa."),
+     cloneEx(BIB.mobilidadeGeral,"40 seg","Círculos suaves de quadril e tornozelo, com apoio por perto. Amplitude pequena, só soltando o corpo."),
+     cloneEx(BIB.alongamentoGeral,"60 seg","Alongue o corpo todo respirando fundo em cada posição. Sinta alongar, nunca doer."),
+     cloneEx(BIB.marchaSentada,"40 seg","Marcha sentado ou em pé, leve, para o sangue circular e o corpo entender que o dia começou.")
+   ]},
+  {id:"postura", nome:"Postura e Coluna", objetivo:"mobilidade", tempo:12, impacto:"baixo",
+   seriesMax:2,
+   desc:"Para quem trabalha sentado: mobilidade da coluna, costas e core postural seguros, sem forçar lombar nem pescoço. Faça nos intervalos ou no fim do dia.",
+   exercicios:[BIB.gatoVaca,BIB.perdigueiro,BIB.remada,BIB.deadBug,BIB.mobilidadeGeral]}
+);
+
+/* --- silencioso: troca impacto/barulho por opções quietas --- */
+var BARULHENTOS = ["Marcha Firme no Lugar","Passo Lateral com Braços","Joelho Baixo Alternado",
+  "Afundo","Agachamento com Deslocamento Lateral","Sentar e Levantar da Cadeira",
+  "Marcha no Lugar com Apoio","Mini Agachamento com Apoio"];
+var SUBSTITUTOS_QUIETOS = [BIB.marchaSentada,BIB.panturrilha,BIB.abducaoPe,
+  BIB.deadBug,BIB.supinoSentado,BIB.extensaoJoelho,BIB.garrafaBiceps];
+function exerciciosQuietos(exs){
+  var usados = {}; exs.forEach(function(e){ usados[e.nome] = true; });
+  return exs.map(function(e){
+    if(BARULHENTOS.indexOf(e.nome) < 0) return e;
+    var sub = null;
+    for(var i=0;i<SUBSTITUTOS_QUIETOS.length;i++){
+      if(!usados[SUBSTITUTOS_QUIETOS[i].nome]){ sub = SUBSTITUTOS_QUIETOS[i]; break; }
+    }
+    if(!sub) sub = SUBSTITUTOS_QUIETOS[0];
+    usados[sub.nome] = true;
+    var copia = {}; for(var k in sub) copia[k] = sub[k];
+    copia.trocaSilencio = e.nome;
+    return copia;
+  });
+}
+var _apitar = apitar, _vibrar = vibrar;
+apitar = function(){ if(!(treino && treino.silencioso)) _apitar(); };
+vibrar = function(ms){ if(!(treino && treino.silencioso)) _vibrar(ms); };
+
+/* --- dupla --- */
+function nomesDupla(){
+  return [ (estado.dupla.nomes[0] || "").trim() || "Pessoa 1",
+           (estado.dupla.nomes[1] || "").trim() || "Pessoa 2" ];
+}
+function renderDupla(){
+  $("btn-modo-solo").classList.toggle("ativo", !estado.dupla.ativo);
+  $("btn-modo-dupla").classList.toggle("ativo", !!estado.dupla.ativo);
+  $("nomes-dupla").classList.toggle("oculto", !estado.dupla.ativo);
+  if(document.activeElement !== $("nome-dupla-1")) $("nome-dupla-1").value = estado.dupla.nomes[0] || "";
+  if(document.activeElement !== $("nome-dupla-2")) $("nome-dupla-2").value = estado.dupla.nomes[1] || "";
+  var n = nomesDupla();
+  $("dupla-status").textContent = estado.dupla.ativo
+    ? "Modo dupla ativo: " + n[0] + " e " + n[1] + " alternam a cada série. Comece qualquer treino — o app mostra de quem é a vez."
+    : "Modo solo ativo. Toque em “Em dupla” para treinar a dois alternando as séries.";
+}
+$("btn-modo-solo").onclick = function(){
+  estado.dupla.ativo = false; salvar(); renderDupla(); toast("Modo solo. Bora!");
+};
+$("btn-modo-dupla").onclick = function(){
+  estado.dupla.ativo = true; salvar(); renderDupla();
+  toast("Modo dupla: " + nomesDupla().join(" e ") + " alternando as séries 👥");
+};
+[1,2].forEach(function(i){
+  $("nome-dupla-" + i).addEventListener("input", function(){
+    estado.dupla.nomes[i-1] = this.value; salvar(); renderDupla();
+  });
+});
+function pintarVezDupla(){
+  var box = $("vez-dupla");
+  if(treino && treino.dupla && treino.fase === "exercicio"){
+    var n = nomesDupla();
+    box.innerHTML = '<div class="vez">👥 Vez de ' + esc(n[treino.vez]) + '</div>'
+      + '<div class="placar">' + esc(n[0]) + ": " + treino.seriesPorPessoa[0] + " série(s) · "
+      + esc(n[1]) + ": " + treino.seriesPorPessoa[1] + " série(s)<br>"
+      + "Quem não está fazendo, descansa e incentiva 💪</div>";
+    box.classList.remove("oculto");
+  }else{
+    box.classList.add("oculto"); box.innerHTML = "";
+  }
+}
+
+/* --- calendário de constância --- */
+var calRef = new Date(); calRef.setDate(1); calRef.setHours(12,0,0,0);
+function recordeSequencia(historico){
+  var dias = {};
+  historico.forEach(function(h){ dias[h.data] = true; });
+  var lista = Object.keys(dias).sort(), melhor = 0, atual = 0, anterior = null;
+  lista.forEach(function(iso){
+    var d = new Date(iso + "T12:00:00");
+    atual = (anterior && (d - anterior) === 86400000) ? atual + 1 : 1;
+    if(atual > melhor) melhor = atual;
+    anterior = d;
+  });
+  return melhor;
+}
+function renderCalendario(){
+  var ano = calRef.getFullYear(), mes = calRef.getMonth();
+  var nomesMes = ["janeiro","fevereiro","março","abril","maio","junho","julho",
+    "agosto","setembro","outubro","novembro","dezembro"];
+  $("cal-titulo").textContent = nomesMes[mes] + " de " + ano;
+  var treinados = {};
+  estado.historico.forEach(function(h){ treinados[h.data] = true; });
+  var primeiro = new Date(ano, mes, 1, 12);
+  var vazios = (primeiro.getDay() + 6) % 7; /* segunda = 0 */
+  var totalDias = new Date(ano, mes + 1, 0).getDate();
+  var hoje = hojeISO();
+  var html = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"]
+    .map(function(d){ return '<div class="cal-cab">' + d + "</div>"; }).join("");
+  for(var i=0;i<vazios;i++) html += '<div class="cal-dia vazio"></div>';
+  var feitosMes = 0;
+  for(var dia=1;dia<=totalDias;dia++){
+    var iso = ano + "-" + String(mes+1).padStart(2,"0") + "-" + String(dia).padStart(2,"0");
+    var treinou = !!treinados[iso];
+    if(treinou) feitosMes++;
+    html += '<div class="cal-dia' + (treinou ? " treinou" : "")
+      + (iso === hoje ? " hoje" : "") + (iso > hoje ? " futuro" : "")
+      + '" title="' + fmtData(iso) + (treinou ? " — treinou ✓" : "") + '">'
+      + (treinou ? "✓" : dia) + "</div>";
+  }
+  $("cal-grade").innerHTML = html;
+  var agora = new Date();
+  $("btn-cal-depois").disabled =
+    (ano > agora.getFullYear()) || (ano === agora.getFullYear() && mes >= agora.getMonth());
+  $("cal-status").textContent = feitosMes + " dia(s) treinado(s) neste mês · sequência atual: "
+    + sequenciaDias(estado.historico) + " dia(s) · recorde: "
+    + recordeSequencia(estado.historico) + " dia(s) seguidos.";
+}
+$("btn-cal-antes").onclick = function(){
+  calRef.setMonth(calRef.getMonth() - 1); renderCalendario();
+};
+$("btn-cal-depois").onclick = function(){
+  var agora = new Date();
+  if(calRef.getFullYear() === agora.getFullYear() && calRef.getMonth() >= agora.getMonth()) return;
+  calRef.setMonth(calRef.getMonth() + 1); renderCalendario();
+};
+
+/* --- proteína --- */
+function faixaProteina(peso){
+  return { min: Math.round(peso * 1.2), max: Math.round(peso * 1.6) };
+}
+function renderProteina(){
+  if(estado.pesoProteina) $("proteina-peso").value = estado.pesoProteina;
+  var peso = parseFloat(String($("proteina-peso").value || "").replace(",", "."));
+  if(!peso || peso < 20 || peso > 300){
+    $("proteina-resultado").textContent =
+      "Informe seu peso para ver a faixa. Exemplo: quem pesa 70 kg mira algo como 84–112 g por dia, espalhados nas refeições.";
+    $("proteina-exemplo").textContent = "";
+    return null;
+  }
+  var f = faixaProteina(peso);
+  $("proteina-resultado").innerHTML = "Para <b>" + peso + " kg</b>, a referência geral de quem treina "
+    + "(1,2–1,6 g por kg) dá <b>" + f.min + "–" + f.max + " g de proteína por dia</b>. "
+    + "Não precisa acertar no grama: mire a faixa, com proteína em cada refeição.";
+  $("proteina-exemplo").innerHTML = "<b>Um dia montando com comida comum (±96 g):</b> "
+    + "café com 2 ovos + 1 copo de leite (±19 g) · almoço com frango + feijão (±46 g) · "
+    + "lanche com iogurte (±9 g) · jantar com sardinha (±22 g). "
+    + "Troque pelas comidas da lista conforme seu gosto e bolso.";
+  return f;
+}
+$("btn-proteina").onclick = function(){
+  var peso = parseFloat(String($("proteina-peso").value || "").replace(",", "."));
+  if(!peso || peso < 20 || peso > 300){ toast("Informe um peso válido, ex.: 70"); return; }
+  estado.pesoProteina = peso; salvar(); renderProteina();
+  toast("Faixa calculada: " + faixaProteina(peso).min + "–" + faixaProteina(peso).max + " g/dia.");
+};
+
+/* --- recomeço leve --- */
+function diasSemTreinar(hoje){
+  if(!estado.historico.length) return null;
+  var ultimo = estado.historico.map(function(h){ return h.data; }).sort().pop();
+  var d1 = new Date(ultimo + "T12:00:00");
+  var d2 = new Date(hoje || new Date()); d2.setHours(12,0,0,0);
+  return { dias: Math.round((d2 - d1) / 86400000), ultimo: ultimo };
+}
+function renderRecomeco(){
+  var info = diasSemTreinar();
+  var mostrar = !!(info && info.dias >= 4);
+  $("card-recomeco").classList.toggle("oculto", !mostrar);
+  if(mostrar){
+    $("recomeco-desc").textContent = "Faz " + info.dias + " dias desde o último treino ("
+      + fmtData(info.ultimo) + ") — e está tudo bem, a vida acontece. "
+      + "Recomece leve, no nível Iniciante só neste treino, sem tentar compensar os dias parados. "
+      + "O corpo lembra do caminho.";
+  }
+  return mostrar;
+}
+$("btn-recomeco").onclick = function(){
+  var anterior = estado.nivel;
+  estado.nivel = "iniciante"; estado.descanso = NIVEIS.iniciante.descanso; salvar();
+  renderNiveis(); renderEstimativa();
+  comecarTreino(protocoloPorId("mobilidade"), { recomeco:true, nivelAnterior:anterior });
+  toast("Recomeço leve: nível Iniciante só neste treino 🌿");
+};
+function restaurarNivelRecomeco(){
+  if(treino && treino.recomeco && treino.nivelAnterior
+     && treino.nivelAnterior !== estado.nivel){
+    estado.nivel = treino.nivelAnterior;
+    estado.descanso = NIVEIS[estado.nivel].descanso;
+    salvar(); renderNiveis(); renderEstimativa(); renderProgressao();
+    toast("Nível " + NIVEIS[estado.nivel].nome + " restaurado. Bem-vindo de volta!");
+  }
+  if(treino) treino.recomeco = false;
+}
+$("btn-sair").addEventListener("click", restaurarNivelRecomeco);
+
+/* --- atalhos da home --- */
+$("btn-cinco").onclick = function(){
+  selecionarProtocolo("cinco-minutos", false);
+  comecarTreino(protocoloPorId("cinco-minutos"));
+};
+$("btn-manha").onclick = function(){
+  selecionarProtocolo("manha", false);
+  comecarTreino(protocoloPorId("manha"));
+};
+$("btn-postura").onclick = function(){
+  selecionarProtocolo("postura", false);
+  comecarTreino(protocoloPorId("postura"));
+};
+$("btn-silencioso").onclick = function(){
+  comecarTreino(protocoloSelecionado(), { silencioso:true });
+  toast("🤫 Modo silencioso: sem pulo, sem barulho, sem apito.");
+};
+
+/* --- lembrete ligado à manhã --- */
+function renderLembreteManha(){
+  var b = $("btn-lembrete-manha");
+  b.classList.toggle("feito", !!estado.lembrete.manha);
+  b.querySelector(".caixa").textContent = estado.lembrete.manha ? "✓" : "";
+}
+$("btn-lembrete-manha").onclick = function(){
+  estado.lembrete.manha = !estado.lembrete.manha; salvar(); renderLembreteManha();
+  toast(estado.lembrete.manha
+    ? "Lembrete ligado ao alongamento da manhã 🌅"
+    : "Lembrete voltou ao treino do dia.");
+};
+var _dispararLembrete = dispararLembrete;
+dispararLembrete = function(){
+  if(!estado.lembrete.manha){ _dispararLembrete(); return; }
+  estado.lembrete.ultimoAviso = hojeISO(); salvar();
+  var titulo = "Bom dia 🌅 Alongamento da manhã";
+  var corpo = "Uns 3 minutos para soltar o corpo no Jardel Fit Casa. Um toque e começa.";
+  if(("Notification" in window) && Notification.permission === "granted"){
+    try{ new Notification(titulo, { body: corpo, icon:"icon-192.png" }); return; }catch(e){}
+  }
+  toast(titulo + " — " + corpo);
+};
+
+/* --- resumo da semana --- */
+function resumoSemana(hoje){
+  var d = new Date(hoje || new Date()); d.setHours(12,0,0,0);
+  var volta = (d.getDay() + 6) % 7;
+  var seg = new Date(d); seg.setDate(d.getDate() - volta);
+  var ini = hojeISO(seg);
+  var daSemana = estado.historico.filter(function(h){ return h.data >= ini; });
+  var dias = {};
+  daSemana.forEach(function(h){ dias[h.data] = true; });
+  var minutos = Math.round(daSemana.reduce(function(s,h){
+    return s + (h.duracaoSeg || 0); }, 0) / 60);
+  return { treinos: daSemana.length, minutos: minutos,
+           dias: Object.keys(dias).length,
+           sequencia: sequenciaDias(estado.historico, hoje), inicio: ini };
+}
+function textoResumoSemana(){
+  var r = resumoSemana();
+  return "🏋️ Minha semana no Jardel Fit Casa\n"
+    + "• " + r.treinos + " treino(s) em " + r.dias + " dia(s)\n"
+    + "• " + r.minutos + " minutos me mexendo em casa\n"
+    + "• Sequência atual: " + r.sequencia + " dia(s) seguidos"
+    + (r.sequencia > 1 ? " 🔥" : "") + "\n"
+    + "Sem equipamento, no meu ritmo. Bora também?\n"
+    + "📱 Android (APK): " + APK_URL + "\n🌐 Site/iPhone: " + SITE_URL;
+}
+function renderResumoSemana(){
+  var r = resumoSemana();
+  $("resumo-semana-status").textContent = r.treinos
+    ? "Esta semana: " + r.treinos + " treino(s), " + r.minutos + " minutos, sequência de "
+      + r.sequencia + " dia(s). Compartilhe e chame alguém junto."
+    : "Nenhum treino ainda esta semana. Faça um — nem que seja o de 5 minutos — e o resumo nasce aqui.";
+}
+$("btn-resumo-semana").onclick = function(){
+  var texto = textoResumoSemana();
+  if(navigator.share){
+    navigator.share({ title:"Minha semana — Jardel Fit Casa", text:texto }).catch(function(){});
+  }else{
+    window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+  }
+};
+$("btn-resumo-copiar").onclick = function(){
+  var texto = textoResumoSemana();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(function(){
+      toast("Resumo copiado. É só colar no WhatsApp.");
+    }).catch(function(){ toast(texto); });
+  }else toast(texto);
+};
+function gerarImagemSemana(){
+  var r = resumoSemana();
+  try{
+    var canvas = document.createElement("canvas");
+    canvas.width = 1080; canvas.height = 1080;
+    var ctx = canvas.getContext("2d");
+    if(!ctx) throw new Error("sem canvas");
+    ctx.fillStyle = "#0e130f"; ctx.fillRect(0,0,1080,1080);
+    ctx.fillStyle = "#1a231b"; ctx.fillRect(60,60,960,960);
+    ctx.strokeStyle = "#c8f169"; ctx.lineWidth = 6; ctx.strokeRect(60,60,960,960);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#c8f169"; ctx.font = "900 64px system-ui, Arial";
+    ctx.fillText("Jardel Fit Casa", 540, 210);
+    ctx.fillStyle = "#f2f6ef"; ctx.font = "700 52px system-ui, Arial";
+    ctx.fillText("Minha semana 🏋️", 540, 300);
+    ctx.font = "900 150px system-ui, Arial"; ctx.fillStyle = "#c8f169";
+    ctx.fillText(String(r.treinos), 300, 540);
+    ctx.fillText(String(r.minutos), 780, 540);
+    ctx.font = "700 40px system-ui, Arial"; ctx.fillStyle = "#a9b8a6";
+    ctx.fillText("treinos", 300, 610);
+    ctx.fillText("minutos", 780, 610);
+    ctx.fillStyle = "#f2f6ef"; ctx.font = "800 56px system-ui, Arial";
+    ctx.fillText("Sequência: " + r.sequencia + " dia(s) 🔥", 540, 770);
+    ctx.fillStyle = "#a9b8a6"; ctx.font = "600 38px system-ui, Arial";
+    ctx.fillText("Treino em casa, sem equipamento", 540, 880);
+    ctx.fillText("para homens e mulheres", 540, 935);
+    var url = canvas.toDataURL("image/png");
+    $("resumo-semana-box").innerHTML =
+      '<img class="resumo-semana-img" alt="Imagem do resumo da semana" src="' + url + '">'
+      + '<a class="btn-sec" style="display:block;text-align:center;text-decoration:none" '
+      + 'download="minha-semana-jardel-fit-casa.png" href="' + url + '">⬇ Baixar imagem</a>'
+      + '<p class="status-box">Imagem gerada neste aparelho. Baixe e mande no WhatsApp, ou segure na imagem para compartilhar.</p>';
+    return true;
+  }catch(e){
+    toast("Não consegui gerar a imagem neste aparelho. Use o resumo em texto.");
+    return false;
+  }
+}
+$("btn-resumo-imagem").onclick = gerarImagemSemana;
+
+/* --- ligações com o guiado --- */
+var _comecarTreino3 = comecarTreino;
+comecarTreino = function(protocolo, opts){
+  _comecarTreino3(protocolo, opts);
+  if(!treino) return;
+  opts = opts || {};
+  treino.dupla = !!estado.dupla.ativo;
+  treino.vez = 0;
+  treino.seriesPorPessoa = [0,0];
+  treino.silencioso = !!opts.silencioso;
+  treino.recomeco = !!opts.recomeco;
+  treino.nivelAnterior = opts.nivelAnterior || null;
+  treino.curto = !!(treino.protocolo && treino.protocolo.curto);
+  if(treino.silencioso) treino.exs = exerciciosQuietos(treino.exs);
+  if(treino.curto){
+    treino.aquecimentoFeito = true;
+    treino.fase = "exercicio"; treino.exIdx = 0; treino.serie = 1;
+  }
+  mostrarEtapa();
+};
+var _mostrarEtapa3 = mostrarEtapa;
+mostrarEtapa = function(){
+  _mostrarEtapa3();
+  pintarVezDupla();
+  if(treino && treino.fase === "exercicio"){
+    var ex = treino.exs[treino.exIdx];
+    var box = $("aviso-troca");
+    if(ex && ex.trocaSilencio && box.classList.contains("oculto")){
+      box.innerHTML = "🤫 <b>Modo silencioso:</b> em vez de “" + esc(ex.trocaSilencio)
+        + "”, faça <b>" + esc(ex.nome) + "</b>, sem barulho e sem acordar ninguém.";
+      box.classList.remove("oculto");
+    }
+    if(treino.silencioso && treino.protocolo)
+      $("guiado-onde").textContent += " · 🤫 silencioso";
+  }
+};
+var _proximaEtapa = proximaEtapa;
+proximaEtapa = function(){
+  if(treino && treino.fase === "exercicio"){
+    if(treino.dupla){
+      treino.seriesPorPessoa[treino.vez]++;
+      treino.vez = treino.vez === 0 ? 1 : 0;
+    }
+    var ultimoEx = treino.exIdx === treino.exs.length - 1;
+    var ultimaSerie = treino.serie === seriesDoTreino();
+    if(treino.curto && ultimoEx && ultimaSerie){
+      treino.seriesFeitas++;
+      concluirTreino(true);
+      return;
+    }
+  }
+  _proximaEtapa();
+};
+var _pularExercicio = pularExercicio;
+pularExercicio = function(){
+  if(treino && treino.curto && treino.fase === "exercicio"
+     && treino.exIdx === treino.exs.length - 1){
+    concluirTreino(true);
+    return;
+  }
+  _pularExercicio();
+};
+var _rodarDescanso = rodarDescanso;
+rodarDescanso = function(seg){
+  if(treino && treino.curto && treino.protocolo && treino.protocolo.descansoSeg)
+    seg = Math.min(seg, treino.protocolo.descansoSeg);
+  _rodarDescanso(seg);
+};
+var _iniciarDescanso = iniciarDescanso;
+iniciarDescanso = function(){
+  _iniciarDescanso();
+  if(treino && treino.dupla){
+    $("desc-proximo").innerHTML += "<br>👥 Próxima série é de <b style='color:var(--txt)'>"
+      + esc(nomesDupla()[treino.vez]) + "</b>.";
+  }
+};
+var _concluirTreino3 = concluirTreino;
+concluirTreino = function(completo){
+  var eraDupla = !!(treino && treino.dupla);
+  var nomes = nomesDupla();
+  var placar = treino ? treino.seriesPorPessoa.slice() : [0,0];
+  var protocoloNome = treino && treino.protocolo ? treino.protocolo.nome : "";
+  _concluirTreino3(completo);
+  if(eraDupla && estado.historico.length){
+    var ult = estado.historico[estado.historico.length - 1];
+    ult.dupla = true; ult.nomesDupla = nomes; ult.seriesPorPessoa = placar;
+    salvar();
+    $("fim-sub").innerHTML += "<br>👥 <b>" + esc(nomes[0]) + "</b>: " + placar[0]
+      + " série(s) · <b>" + esc(nomes[1]) + "</b>: " + placar[1] + " série(s). Dupla forte!";
+  }
+  /* 5 minutos / manhã também contam para o desafio do dia */
+  if(completo && (protocoloNome === "Só 5 Minutos" || protocoloNome === "Alongamento da Manhã")){
+    var dia = desafioDiaAtual();
+    if(dia && estado.desafio.feitos.indexOf(dia) < 0){
+      estado.desafio.feitos.push(dia);
+      estado.desafio.feitos.sort(function(a,b){ return a-b; });
+      if(!estado.desafio.inicio) estado.desafio.inicio = hojeISO();
+      salvar(); renderDesafio();
+      toast("✓ Dia " + dia + " do desafio marcado! " + estado.desafio.feitos.length + " de 7.");
+    }
+  }
+  restaurarNivelRecomeco();
+  renderCalendario(); renderRecomeco(); renderResumoSemana(); renderHistorico();
+};
+var _textoCompartilhar = textoCompartilhar;
+textoCompartilhar = function(){
+  var texto = _textoCompartilhar();
+  if(treino && treino.dupla){
+    var n = nomesDupla();
+    texto += "\n👥 Em dupla: " + n[0] + " (" + treino.seriesPorPessoa[0]
+      + " séries) e " + n[1] + " (" + treino.seriesPorPessoa[1] + " séries)";
+  }
+  return texto;
+};
+var _renderInicio4 = renderInicio;
+renderInicio = function(){
+  _renderInicio4();
+  renderDupla(); renderCalendario(); renderProteina();
+  renderRecomeco(); renderResumoSemana(); renderLembreteManha();
 };
 
 renderInicio();
