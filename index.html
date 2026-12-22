@@ -264,6 +264,47 @@ img{max-width:100%}
 .check-linha.feito .caixa{background:var(--lime)}
 .resumo-semana-img{width:100%;border-radius:16px;margin-top:12px;border:1px solid var(--line)}
 @media(max-width:360px){.rapido b{font-size:15px}.vez-dupla .vez{font-size:21px}}
+
+/* fitcasa-4: intensidade 1 a 5 */
+.intensidade{display:flex;align-items:center;gap:9px;margin-top:10px;flex-wrap:wrap}
+.intensidade .int-rot{font-weight:800;font-size:14px}
+.int-barras{display:inline-flex;align-items:flex-end;gap:3px}
+.int-barras i{display:block;width:9px;border-radius:3px;background:var(--card2);border:1px solid var(--line)}
+.int-barras i:nth-child(1){height:9px}.int-barras i:nth-child(2){height:13px}
+.int-barras i:nth-child(3){height:17px}.int-barras i:nth-child(4){height:21px}
+.int-barras i:nth-child(5){height:25px}
+.int-barras i.cheia{background:var(--lime);border-color:var(--lime)}
+.int-barras.faixa-pesado i.cheia{background:var(--coral);border-color:var(--coral)}
+.int-barras.faixa-moderado i.cheia{background:var(--warn);border-color:var(--warn)}
+.intensidade .int-nivel{color:var(--mut);font-size:13px;line-height:1.4}
+.intensidade-detalhe{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-top:12px}
+.intensidade-detalhe .intensidade{margin-top:0}
+.intensidade-detalhe p{color:var(--mut);font-size:14px;line-height:1.5;margin-top:9px}
+.filtros-int{padding-top:2px}
+.int-explica{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-top:10px;color:var(--mut);font-size:14px;line-height:1.55}
+.int-explica b{color:var(--txt)}
+
+/* fitcasa-4: 3 abas embaixo + respiro */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.secao{margin-top:34px}
+.secao>h2{font-size:23px}
+.proto,.cartao{margin-top:16px;padding:18px}
+.abas{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;z-index:60;
+  background:rgba(14,19,15,.97);border-top:1px solid var(--line);
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.aba{background:var(--card);border:2px solid var(--line);color:var(--mut);
+  border-radius:18px;min-height:66px;font-size:16px;font-weight:900;padding:8px 4px;line-height:1.25}
+.aba .aba-icone{display:block;font-size:23px;line-height:1.1}
+.aba.ativo{border-color:var(--lime);background:#22301d;color:var(--lime)}
+.aba:active{transform:scale(.98)}
+[data-aba-painel].fora-aba{display:none!important}
+.cinco-destaque{width:100%;text-align:left;background:var(--card);border:2px solid var(--lime);
+  color:var(--txt);border-radius:22px;padding:18px;margin-top:14px;min-height:84px}
+.cinco-destaque b{display:block;font-size:21px;color:var(--lime)}
+.cinco-destaque span{display:block;color:var(--mut);font-size:14.5px;line-height:1.45;margin-top:5px}
+#secao-desafio{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+#secao-desafio>h2{font-size:20px}
 </style>
 </head>
 <body>
@@ -299,6 +340,11 @@ img{max-width:100%}
     <p id="recomeco-desc"></p>
     <button class="btn-grande" id="btn-recomeco">▶ Recomeçar leve, sem culpa</button>
   </section>
+
+  <button class="cinco-destaque" id="btn-cinco-treinar">
+    <b>⏱️ Só 5 minutos</b>
+    <span>Dia corrido? Treino guiado curtinho que conta para a sequência e para o desafio.</span>
+  </button>
 
   <section class="secao" id="secao-rapidos">
     <h2>Para o seu momento</h2>
@@ -456,7 +502,7 @@ img{max-width:100%}
     <div id="resumo-semana-box"></div>
   </section>
 
-  <section class="secao">
+  <section class="secao" id="secao-nivel">
     <h2>Seu nível hoje</h2>
     <p class="desc">Escolha pelo seu condicionamento. Dá para trocar a qualquer momento — o treino se ajusta sozinho.</p>
     <div class="niveis" id="niveis"></div>
@@ -464,11 +510,13 @@ img{max-width:100%}
     <p class="desc" style="margin-top:10px;text-align:center" id="tempo-estimado"></p>
   </section>
 
-  <section class="secao">
+  <section class="secao" id="secao-protocolos">
     <h2>Protocolos para todo mundo</h2>
     <p class="desc">Todos os protocolos são para <b>homens e mulheres</b>, de qualquer idade adulta e nível — inclusive quem nunca treinou. Sem promessa milagrosa: é constância, no seu ritmo, que traz resultado. Busque ou filtre pelo seu objetivo:</p>
     <input class="busca" id="busca" type="search" placeholder="Buscar protocolo ou exercício…" aria-label="Buscar protocolo">
     <div class="filtros" id="filtros"></div>
+    <div class="filtros filtros-int" id="filtros-intensidade" aria-label="Filtrar por intensidade"></div>
+    <div class="int-explica" id="intensidade-explica"></div>
     <div id="lista-protocolos"></div>
     <p class="desc" id="proto-vazio" style="margin-top:14px"></p>
   </section>
@@ -476,23 +524,24 @@ img{max-width:100%}
   <section class="secao" id="detalhe-protocolo">
     <h2 id="detalhe-titulo">Protocolo de Glúteos em Casa</h2>
     <p class="desc" id="detalhe-desc"></p>
+    <div class="intensidade-detalhe" id="detalhe-intensidade"></div>
     <button class="btn-grande" id="btn-comecar-detalhe" style="margin-top:4px">▶ Começar este protocolo</button>
   </section>
 
-  <section class="secao">
+  <section class="secao" id="secao-aquecimento">
     <h2>Aquecimento rápido</h2>
     <p class="desc">Uns 3 minutos para acordar o corpo antes de começar. No treino guiado ele entra primeiro, passo a passo.</p>
     <div id="aquecimento-video"></div>
     <ul class="lista" id="aquecimento-lista"></ul>
   </section>
 
-  <section class="secao">
+  <section class="secao" id="secao-exercicios">
     <h2 id="titulo-exercicios">Exercícios do protocolo</h2>
     <p class="desc">Toque no vídeo para ver a execução certa. Sem internet, o app mostra a ilustração e o passo a passo em texto — nada fica travado.</p>
     <div id="lista-exercicios"></div>
   </section>
 
-  <section class="secao">
+  <section class="secao" id="secao-plano">
     <h2>Plano da semana</h2>
     <p class="desc">Glúteo precisa de descanso para crescer: treine dia sim, dia não. Nos dias livres, caminhe ou faça mobilidade leve.</p>
     <div class="semana" id="semana"></div>
@@ -507,7 +556,7 @@ img{max-width:100%}
     </ul>
   </section>
 
-  <section class="secao">
+  <section class="secao" id="secao-cuidados">
     <h2>Cuidados importantes</h2>
     <ul class="lista">
       <li><b>Dor não é meta.</b> Ardência no músculo é normal; dor aguda, pontada ou dor na articulação é sinal para parar na hora.</li>
@@ -518,7 +567,7 @@ img{max-width:100%}
     </ul>
   </section>
 
-  <section class="secao">
+  <section class="secao" id="secao-qualquer">
     <h2>Para qualquer pessoa conseguir</h2>
     <p class="desc">Este treino é de baixo impacto: nada de pular. Feito para quem nunca treinou, está voltando depois de muito tempo ou tem joelho e lombar sensíveis.</p>
     <ul class="lista">
@@ -531,7 +580,7 @@ img{max-width:100%}
     </ul>
   </section>
 
-  <section class="secao">
+  <section class="secao" id="secao-progressao-suave">
     <h2>Progressão suave, semana a semana</h2>
     <p class="desc">A recomendação de saúde para adultos é fortalecer os músculos em pelo menos 2 dias por semana e somar caminhadas nos outros dias, chegando aos poucos a 150 minutos semanais de atividade moderada. Aqui o caminho é esse:</p>
     <ul class="lista">
@@ -543,13 +592,13 @@ img{max-width:100%}
     </ul>
   </section>
 
-  <section class="secao">
+  <section class="secao" id="secao-volta">
     <h2>Volta à calma</h2>
     <p class="desc">No fim do treino guiado, o app te conduz por estes 2 minutos. Não pule: ajuda o corpo a se recuperar.</p>
     <ul class="lista" id="volta-calma-lista"></ul>
   </section>
 
-  <section class="secao">
+  <section class="secao" id="secao-sinais">
     <h2>Sinais para parar na hora</h2>
     <ul class="lista">
       <li><b>Pare o treino e procure ajuda</b> se sentir dor no peito, falta de ar forte, tontura, enjoo, palpitação ou dor aguda em qualquer articulação.</li>
@@ -559,7 +608,7 @@ img{max-width:100%}
     </ul>
   </section>
 
-  <section class="secao">
+  <section class="secao" id="secao-historico">
     <h2>Seu histórico</h2>
     <p class="desc">Fica salvo neste aparelho, sem conta e sem internet.</p>
     <div id="historico"></div>
@@ -634,12 +683,18 @@ img{max-width:100%}
   <button class="btn-sec" id="btn-voltar-inicio">Voltar ao início</button>
 </main>
 
+<nav class="abas" id="abas" aria-label="Abas do aplicativo">
+  <button class="aba ativo" data-aba="treinar"><span class="aba-icone">🏋️</span>Treinar</button>
+  <button class="aba" data-aba="progresso"><span class="aba-icone">📈</span>Progresso</button>
+  <button class="aba" data-aba="mais"><span class="aba-icone">☰</span>Mais</button>
+</nav>
+
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 /* ================= dados ================= */
-var APP_VERSAO = "fitcasa-3";
+var APP_VERSAO = "fitcasa-4";
 var APK_URL = "https://jardeldasilvaesilva-maker.github.io/jardel-fit-casa/Jardel-Fit-Casa.apk";
 
 var NIVEIS = {
@@ -859,6 +914,8 @@ function renderNiveis(){
     b.onclick = function(){
       estado.nivel = chave; estado.descanso = n.descanso; salvar();
       renderNiveis(); renderExercicios(); renderEstimativa();
+      if(typeof renderProtocolos==="function") renderProtocolos();
+      if(typeof renderHoje==="function") renderHoje();
       toast("Nível " + n.nome + ": " + n.det);
     };
     box.appendChild(b);
@@ -1410,6 +1467,7 @@ function renderProtocolos(){
     card.innerHTML="<h3>"+esc(p.nome)+"</h3>"
       +'<p class="meta">'+rotObj+" · ±"+p.tempo+" min · baixo impacto · "
       +p.exercicios.length+" exercícios · homens e mulheres</p>"
+      +(typeof intensidadeHTML==="function" ? intensidadeHTML(p) : "")
       +'<p class="desc-p">'+esc(p.desc)+"</p>";
     var acoes=document.createElement("div"); acoes.className="acoes-p";
     var ver=document.createElement("button"); ver.className="ver"; ver.textContent="Ver exercícios";
@@ -1812,7 +1870,7 @@ $("btn-subir-nivel").onclick = function(){
   var i = ordem.indexOf(estado.nivel);
   if(i >= 2){ toast("Já está no Avançado. Progrida com mochila e variação difícil."); return; }
   estado.nivel = ordem[i+1]; estado.descanso = NIVEIS[estado.nivel].descanso; salvar();
-  renderNiveis(); renderExercicios(); renderEstimativa(); renderProgressao(); renderHoje();
+  renderNiveis(); renderExercicios(); renderEstimativa(); renderProgressao(); renderHoje(); renderProtocolos();
   toast("Nível " + NIVEIS[estado.nivel].nome + " ativado: " + NIVEIS[estado.nivel].det);
 };
 var HABITOS = [
@@ -2387,6 +2445,187 @@ renderInicio = function(){
   renderDupla(); renderCalendario(); renderProteina();
   renderRecomeco(); renderResumoSemana(); renderLembreteManha();
 };
+
+/* ================= fitcasa-4: intensidade 1 a 5 =================
+   Intensidade BASE = esforço do protocolo no nível Intermediário,
+   julgada pelo tipo de exercício, quantidade, séries e tempo.
+   Nenhum protocolo nasce 5: é tudo baixo impacto e sem equipamento.
+   O 5 aparece no nível Avançado dos treinos mais pesados. */
+var INTENSIDADE_BASE = {
+  "gluteos":3,        /* 6 exercícios de força para glúteos/pernas */
+  "corpo-todo":4,     /* corpo inteiro, 25 min, o mais completo */
+  "pernas":4,         /* afundo e agachamentos: perna cansa de verdade */
+  "core":2,           /* pranchas e core controlado, sem forçar lombar */
+  "peito-bracos":3,   /* força de membros superiores com parede/cadeira */
+  "cardio":3,         /* condicionamento leve, respiração acelera */
+  "mobilidade":1,     /* soltar e alongar, descanso ativo */
+  "cadeira":2,        /* quase tudo sentado, mas tem sentar e levantar */
+  "express":3,        /* essenciais em ritmo, séries curtas */
+  "cinco-minutos":2,  /* 1 série de cada, bem curtinho */
+  "manha":1,          /* despertar o corpo, sem forçar */
+  "postura":2         /* mobilidade + força postural leve */
+};
+var INTENSIDADE_ROTULO = {1:"Muito leve",2:"Leve",3:"Moderado",4:"Pesado",5:"Muito pesado"};
+function intensidadeBase(p){
+  var b = INTENSIDADE_BASE[p && p.id];
+  return (b >= 1 && b <= 5) ? b : 3;
+}
+function intensidadeNoNivel(p, nivel){
+  var ajuste = nivel === "iniciante" ? -1 : (nivel === "avancado" ? 1 : 0);
+  return Math.max(1, Math.min(5, intensidadeBase(p) + ajuste));
+}
+function intensidadeAtual(p){ return intensidadeNoNivel(p, estado.nivel); }
+function faixaIntensidade(n){ return n <= 2 ? "leve" : (n === 3 ? "moderado" : "pesado"); }
+function barrasIntensidade(n){
+  var s = '<span class="int-barras faixa-' + faixaIntensidade(n) + '" aria-hidden="true">';
+  for(var i=1;i<=5;i++) s += '<i class="' + (i<=n ? "cheia" : "") + '"></i>';
+  return s + "</span>";
+}
+function intensidadeHTML(p){
+  var n = intensidadeAtual(p);
+  return '<div class="intensidade" data-intensidade="' + n + '">'
+    + '<span class="int-rot">Intensidade ' + n + ' de 5 · ' + INTENSIDADE_ROTULO[n] + "</span>"
+    + barrasIntensidade(n)
+    + '<span class="int-nivel">no seu nível ' + esc(nivelAtual().nome) + "</span></div>";
+}
+function renderDetalheIntensidade(){
+  var box = $("detalhe-intensidade"); if(!box) return;
+  var p = protocoloSelecionado();
+  var ini = intensidadeNoNivel(p,"iniciante"),
+      inter = intensidadeNoNivel(p,"intermediario"),
+      ava = intensidadeNoNivel(p,"avancado");
+  box.innerHTML = intensidadeHTML(p)
+    + "<p>Como fica em cada nível: <b>Iniciante " + ini + " de 5</b> · "
+    + "<b>Intermediário " + inter + " de 5</b> · <b>Avançado " + ava + " de 5</b>. "
+    + "Mais séries e repetições = um degrau a mais de esforço. "
+    + "Comece leve e suba quando ficar fácil: <b>dor não é intensidade</b> — "
+    + "ardência no músculo é normal, dor aguda ou na articulação é sinal para parar.</p>";
+}
+var _renderExerciciosInt = renderExercicios;
+renderExercicios = function(){ _renderExerciciosInt(); renderDetalheIntensidade(); };
+
+/* filtro por intensidade, combinando com busca e filtros existentes.
+   Usa a intensidade no nível atual da pessoa. */
+var filtroIntensidade = "todas";
+var FILTROS_INTENSIDADE = [
+  ["todas","Intensidade: todas"],["leve","🟢 Leve 1–2"],
+  ["moderado","🟡 Moderado 3"],["pesado","🔴 Pesado 4–5"]
+];
+function passaIntensidade(p){
+  if(filtroIntensidade === "todas") return true;
+  return faixaIntensidade(intensidadeAtual(p)) === filtroIntensidade;
+}
+var _passaFiltroInt = passaFiltro;
+passaFiltro = function(p){ return _passaFiltroInt(p) && passaIntensidade(p); };
+function renderFiltrosIntensidade(){
+  var box = $("filtros-intensidade"); if(!box) return;
+  box.innerHTML = "";
+  FILTROS_INTENSIDADE.forEach(function(f){
+    var b = document.createElement("button");
+    b.className = "chip" + (filtroIntensidade === f[0] ? " ativo" : "");
+    b.textContent = f[1];
+    b.setAttribute("data-intensidade-filtro", f[0]);
+    b.onclick = function(){
+      filtroIntensidade = f[0];
+      renderFiltrosIntensidade(); renderProtocolos();
+    };
+    box.appendChild(b);
+  });
+  var ex = $("intensidade-explica");
+  if(ex) ex.innerHTML = "<b>Intensidade de 1 a 5</b> em cada treino: "
+    + "<b>1–2 leve</b> (soltar o corpo, começar ou recuperar), "
+    + "<b>3 moderado</b> (esforço de verdade, respiração acelera), "
+    + "<b>4–5 pesado</b> (os mais fortes daqui). "
+    + "A barrinha já considera o seu nível: Iniciante desce um degrau, Avançado sobe um. "
+    + "Comece leve — <b>dor não é intensidade</b>.";
+}
+/* treino de hoje também mostra a intensidade */
+var _renderHojeInt = renderHoje;
+renderHoje = function(){
+  _renderHojeInt();
+  try{
+    var h = planoDeHoje();
+    if(h && h.protocolo && h.plano && !h.plano.descanso){
+      var n = intensidadeAtual(h.protocolo);
+      $("hoje-desc").textContent += " Intensidade " + n + " de 5 ("
+        + INTENSIDADE_ROTULO[n].toLowerCase() + ") no seu nível.";
+    }
+  }catch(e){}
+};
+var _renderInicioInt = renderInicio;
+renderInicio = function(){
+  _renderInicioInt();
+  renderFiltrosIntensidade();
+  renderProtocolos();
+  renderDetalheIntensidade();
+};
+
+/* ================= fitcasa-4: 3 abas (Treinar / Progresso / Mais) =================
+   Nenhuma função some: só muda de lugar. Guiado continua tela cheia. */
+var ABAS = {
+  treinar:["treino-hoje","card-recomeco","btn-cinco-treinar","secao-desafio",
+    "secao-nivel","secao-protocolos","detalhe-protocolo","secao-aquecimento","secao-exercicios"],
+  progresso:["secao-calendario","secao-progressao","secao-corpo","secao-medidas",
+    "secao-resumo-semana","secao-historico"],
+  mais:["secao-rapidos","secao-dor","secao-dupla","secao-objetivo","secao-proteina",
+    "secao-lembrete","secao-compartilhar","secao-plano","secao-cuidados","secao-qualquer",
+    "secao-progressao-suave","secao-volta","secao-sinais"]
+};
+/* resumo da semana sai de Compartilhar e ganha seção própria em Progresso */
+(function moverResumoSemana(){
+  var sec = document.createElement("section");
+  sec.className = "secao"; sec.id = "secao-resumo-semana";
+  var h = document.createElement("h2"); h.textContent = "Resumo da minha semana";
+  sec.appendChild(h);
+  ["resumo-semana-status","btn-resumo-semana","btn-resumo-copiar",
+   "btn-resumo-imagem","resumo-semana-box"].forEach(function(id){
+    var el = $(id); if(el) sec.appendChild(el);
+  });
+  var hist = $("secao-historico");
+  hist.parentNode.insertBefore(sec, hist);
+  /* título antigo dentro de Compartilhar não faz mais sentido lá */
+  var comp = $("secao-compartilhar");
+  if(comp) comp.querySelectorAll("h3").forEach(function(t){ t.remove(); });
+})();
+Object.keys(ABAS).forEach(function(aba){
+  ABAS[aba].forEach(function(id){
+    var el = $(id);
+    if(el) el.setAttribute("data-aba-painel", aba);
+  });
+});
+if(!ABAS[estado.aba]) estado.aba = "treinar";
+function mostrarAba(aba, rolar){
+  if(!ABAS[aba]) aba = "treinar";
+  estado.aba = aba; salvar();
+  document.querySelectorAll("[data-aba-painel]").forEach(function(el){
+    el.classList.toggle("fora-aba", el.getAttribute("data-aba-painel") !== aba);
+  });
+  document.querySelectorAll("#abas .aba").forEach(function(b){
+    var ativa = b.getAttribute("data-aba") === aba;
+    b.classList.toggle("ativo", ativa);
+    b.setAttribute("aria-selected", ativa ? "true" : "false");
+  });
+  if(rolar !== false) window.scrollTo(0,0);
+}
+document.querySelectorAll("#abas .aba").forEach(function(b){
+  b.onclick = function(){ mostrarAba(b.getAttribute("data-aba")); };
+});
+/* atalho Só 5 minutos na frente da aba Treinar (mesma ação do atalho em Mais) */
+$("btn-cinco-treinar").onclick = function(){ $("btn-cinco").click(); };
+/* guiado e conclusão em tela cheia: abas somem fora da tela inicial */
+var _mostrarTelaAbas = mostrarTela;
+mostrarTela = function(id){
+  _mostrarTelaAbas(id);
+  $("abas").classList.toggle("oculto", id !== "tela-inicio");
+  if(id === "tela-inicio") mostrarAba(estado.aba, false);
+};
+/* ver exercícios de um protocolo sempre cai na aba Treinar */
+var _selecionarProtocoloAbas = selecionarProtocolo;
+selecionarProtocolo = function(id, rolar){
+  if(rolar) mostrarAba("treinar", false);
+  _selecionarProtocoloAbas(id, rolar);
+};
+mostrarAba(estado.aba, false);
 
 renderInicio();
 checarAtualizacao();
