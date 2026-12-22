@@ -191,6 +191,40 @@ img{max-width:100%}
 .proto .acoes-p button{min-height:54px;border-radius:15px;font-size:16px;font-weight:800}
 .proto .ver{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
 .proto .comecar-p{background:linear-gradient(135deg,var(--lime),var(--lime2));color:#14200f}
+
+/* fitcasa-2: hoje, dor, desafio, lembrete */
+.hoje-card{background:linear-gradient(160deg,#26351f,#1a231b);border:2px solid var(--lime);border-radius:22px;padding:18px;margin-top:18px}
+.hoje-card .rotulo{color:var(--lime);font-weight:900;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+.hoje-card h2{font-size:25px;margin-top:6px}
+.hoje-card p{color:var(--mut);line-height:1.5;margin-top:7px;font-size:15px}
+.dor-opcoes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.dor-opcao{background:var(--card);border:2px solid var(--line);color:var(--txt);border-radius:16px;min-height:62px;font-size:17px;font-weight:800;padding:10px 4px}
+.dor-opcao.ativo{border-color:var(--warn);background:#38301c;color:var(--warn)}
+.aviso-troca{background:#38301c;border:1px solid var(--warn);color:var(--txt);border-radius:14px;padding:12px 14px;margin-top:12px;line-height:1.45;font-size:15px}
+.desafio-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.desafio-dia{background:var(--card);border:2px solid var(--line);color:var(--mut);border-radius:12px;min-height:64px;padding:8px 2px;font-size:11.5px;line-height:1.3}
+.desafio-dia b{display:block;color:var(--txt);font-size:15px}
+.desafio-dia.feito{border-color:var(--lime);background:#26351f;color:var(--lime)}
+.desafio-dia.atual{outline:2px solid var(--coral)}
+.lembrete-linha{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.hora-input{width:100%;min-height:60px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:22px;font-weight:800;padding:0 14px}
+.lembrete-linha .btn-sec{margin-top:0}
+.status-box{color:var(--mut);line-height:1.5;font-size:14.5px;margin-top:10px}
+.aviso-update .btn-grande{margin-top:12px}
+.aviso-update .btn-sec{margin-top:10px}
+@media(max-width:360px){.dor-opcao{font-size:15px}.desafio-dia{font-size:10.5px}}
+
+.objetivos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.objetivo{background:var(--card);border:2px solid var(--line);color:var(--txt);border-radius:16px;min-height:64px;font-size:17px;font-weight:800;padding:10px}
+.objetivo.ativo{border-color:var(--lime);background:#22301d;color:var(--lime)}
+.medidas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.medidas label{color:var(--mut);font-size:13px;font-weight:700}
+.medidas input{width:100%;min-height:56px;margin-top:5px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:19px;font-weight:700;padding:0 12px}
+.habitos{display:grid;gap:10px;margin-top:12px}
+.habito{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:16px;line-height:1.4;text-align:left;color:var(--txt);width:100%}
+.habito .caixa{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:2px solid var(--lime2);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#14200f}
+.habito.feito .caixa{background:var(--lime)}
+.foto-progresso{width:100%;border-radius:16px;margin-top:12px;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -212,6 +246,106 @@ img{max-width:100%}
     </div>
     <div class="aviso-update oculto" id="aviso-update"></div>
   </header>
+
+
+  <section class="hoje-card" id="treino-hoje" aria-label="Treino de hoje">
+    <p class="rotulo" id="hoje-rotulo">Treino de hoje</p>
+    <h2 id="hoje-titulo">Carregando…</h2>
+    <p id="hoje-desc"></p>
+    <button class="btn-grande" id="btn-hoje">▶ Começar o treino de hoje</button>
+  </section>
+
+  <section class="secao" id="secao-dor">
+    <h2>Estou com dor hoje</h2>
+    <p class="desc">Marque onde dói. No treino guiado, o app troca os exercícios que forçam essa parte por opções mais seguras e avisa na tela. Dor aguda ou que não passa: pare e procure um profissional.</p>
+    <div class="dor-opcoes">
+      <button class="dor-opcao" data-dor="joelho">🦵 Joelho</button>
+      <button class="dor-opcao" data-dor="lombar">🫃 Lombar</button>
+      <button class="dor-opcao" data-dor="ombro">💪 Ombro</button>
+    </div>
+    <button class="btn-sec" id="btn-dor-limpar">Limpar — hoje estou sem dor</button>
+    <p class="status-box" id="dor-status"></p>
+  </section>
+
+  <section class="secao" id="secao-desafio">
+    <h2>Desafio de 7 dias para começar</h2>
+    <p class="desc">Um treino curtinho por dia para criar o hábito. Ao concluir o treino guiado do desafio, o dia é marcado sozinho. Toque num dia já feito para desmarcar, se marcou errado.</p>
+    <div class="desafio-dias" id="desafio-dias"></div>
+    <p class="status-box" id="desafio-status"></p>
+    <button class="btn-grande" id="btn-desafio">▶ Começar o desafio</button>
+    <button class="btn-sec oculto" id="btn-desafio-reiniciar">Recomeçar o desafio do dia 1</button>
+  </section>
+
+
+  <section class="secao" id="secao-objetivo">
+    <h2>Meu objetivo</h2>
+    <p class="desc">Escolha o foco. O app já deixa o protocolo certo selecionado — corpo bonito vem de treinar o corpo todo, com um foco a mais onde você quer.</p>
+    <div class="objetivos">
+      <button class="objetivo" data-objetivo="gluteos">🍑 Glúteos</button>
+      <button class="objetivo" data-objetivo="barriga">🎯 Barriga / core</button>
+      <button class="objetivo" data-objetivo="bracos">💪 Braços</button>
+      <button class="objetivo" data-objetivo="corpo-todo">🏋️ Corpo todo</button>
+    </div>
+    <p class="status-box" id="objetivo-status"></p>
+  </section>
+
+  <section class="secao" id="secao-progressao">
+    <h2>Como progredir semana a semana</h2>
+    <p class="desc" id="progressao-status"></p>
+    <ul class="lista">
+      <li><b>Regra simples:</b> terminou todas as séries com folga em 2 treinos seguidos? Some <b>+2 repetições</b> por série no próximo.</li>
+      <li><b>Continua fácil?</b> Suba de nível (mais uma série) ou use a variação mais difícil: descer mais, segurar 2 segundos no ponto forte, ou mochila com livros/garrafas mais cheias.</li>
+      <li><b>Esforço certo:</b> as últimas repetições devem ser difíceis, mas com a postura boa — pare faltando umas 2 repetições para falhar. Não precisa ir até travar.</li>
+      <li><b>Semana típica:</b> força em pelo menos 2 dias, caminhada/cardio leve nos outros e 1 dia de descanso de verdade.</li>
+    </ul>
+    <button class="btn-sec" id="btn-subir-nivel">Ficou fácil — subir de nível</button>
+  </section>
+
+  <section class="secao" id="secao-corpo">
+    <h2>O que faz o corpo mudar</h2>
+    <ul class="lista">
+      <li><b>Constância:</b> treinar toda semana, mesmo pouco, vale mais que um treino perfeito uma vez por mês.</li>
+      <li><b>Progressão:</b> pedir um pouquinho mais do músculo conforme ele fica forte — mais repetições, mais uma série ou variação mais difícil.</li>
+      <li><b>Descanso e sono:</b> o músculo se reconstrói entre os treinos. Dormir bem faz parte do resultado.</li>
+      <li><b>Comida de verdade:</b> proteína em cada refeição (ovo, frango, peixe, feijão, leite/iogurte) e água ao longo do dia. Sem dieta maluca.</li>
+      <li><b>Honestidade:</b> não existe prazo garantido nem milagre. Força costuma melhorar nas primeiras semanas; o visual muda aos poucos, com meses de constância. Quem promete corpo em 7 dias está vendendo ilusão.</li>
+    </ul>
+    <div class="habitos" id="habitos"></div>
+  </section>
+
+  <section class="secao" id="secao-medidas">
+    <h2>Minhas medidas e foto</h2>
+    <p class="desc">Opcional e <b>privado: fica só neste aparelho</b>, nada é enviado para a internet. Meça a cada 2–4 semanas, sempre do mesmo jeito — foto na mesma luz e posição mostra o que a balança esconde.</p>
+    <div class="medidas">
+      <label>Peso (kg)<input id="med-peso" type="number" inputmode="decimal" step="0.1" min="0" placeholder="ex.: 70"></label>
+      <label>Cintura (cm)<input id="med-cintura" type="number" inputmode="decimal" step="0.5" min="0" placeholder="ex.: 80"></label>
+      <label>Quadril (cm)<input id="med-quadril" type="number" inputmode="decimal" step="0.5" min="0" placeholder="ex.: 98"></label>
+      <label>Braço (cm)<input id="med-braco" type="number" inputmode="decimal" step="0.5" min="0" placeholder="ex.: 32"></label>
+    </div>
+    <button class="btn-grande" id="btn-salvar-medidas">Salvar medidas de hoje</button>
+    <p class="status-box" id="medidas-status"></p>
+    <div id="medidas-lista"></div>
+    <label class="btn-sec" style="display:block;text-align:center" for="foto-input">📷 Guardar foto de progresso (só no aparelho)</label>
+    <input id="foto-input" type="file" accept="image/*" class="oculto">
+    <div id="foto-box"></div>
+  </section>
+
+  <section class="secao" id="secao-lembrete">
+    <h2>Lembrete de treino</h2>
+    <p class="desc">Escolha o horário. Ao ativar, o app pede permissão de notificação só nesse momento.</p>
+    <div class="lembrete-linha">
+      <input class="hora-input" id="lembrete-hora" type="time" value="07:00" aria-label="Horário do lembrete">
+      <button class="btn-sec" id="btn-lembrete">Ativar lembrete</button>
+    </div>
+    <p class="status-box" id="lembrete-status"></p>
+  </section>
+
+  <section class="secao" id="secao-compartilhar">
+    <h2>Chamar alguém para treinar</h2>
+    <p class="desc">Mande o Jardel Fit Casa para família e amigos: treino em casa, sem equipamento, para homens e mulheres.</p>
+    <button class="btn-grande" id="btn-compartilhar-app">💬 Compartilhar no WhatsApp</button>
+    <button class="btn-sec" id="btn-copiar-app">Copiar texto e links</button>
+  </section>
 
   <section class="secao">
     <h2>Seu nível hoje</h2>
@@ -338,6 +472,7 @@ img{max-width:100%}
   <!-- etapa: exercício / aquecimento -->
   <section id="etapa-exercicio">
     <h2 id="ex-nome"></h2>
+    <div class="aviso-troca oculto" id="aviso-troca"></div>
     <div class="serie-info">
       <div class="cx"><div class="num" id="ex-serie">1</div><div class="rot" id="ex-serie-rot">série</div></div>
       <div class="cx"><div class="num" id="ex-reps">10–12</div><div class="rot">repetições</div></div>
@@ -394,7 +529,7 @@ img{max-width:100%}
 <script>
 "use strict";
 /* ================= dados ================= */
-var APP_VERSAO = "fitcasa-1";
+var APP_VERSAO = "fitcasa-2";
 var APK_URL = "https://jardeldasilvaesilva-maker.github.io/jardel-fit-casa/Jardel-Fit-Casa.apk";
 
 var NIVEIS = {
@@ -917,12 +1052,26 @@ function checarAtualizacao(){
     .then(function(j){
       if(j && j.version && j.version !== APP_VERSAO){
         var box = $("aviso-update");
-        box.innerHTML = "✨ Tem versão nova do Jardel Fit Casa. "
-          + '<a href="' + esc(j.apkUrl || APK_URL) + '">Baixar o APK atualizado</a>'
-          + ' ou <a href="#" id="link-recarregar">recarregar a página</a>.';
+        var android = /Android/i.test(navigator.userAgent || "");
+        box.innerHTML = "✨ <b>Tem versão nova do Jardel Fit Casa (" + esc(j.version) + ").</b><br>"
+          + (android
+            ? "Toque para baixar o APK novo. Depois o Android ainda pede sua confirmação para instalar (é assim fora da Play Store) — nada instala escondido."
+            : "Toque para recarregar e usar a versão nova aqui no site/iPhone.")
+          + '<a class="btn-grande" style="text-align:center;text-decoration:none" href="'
+          + esc(j.apkUrl || APK_URL) + '">⬇ Baixar o APK novo</a>'
+          + '<button class="btn-sec" id="link-recarregar">Recarregar para a versão nova (site/iPhone)</button>';
         box.classList.remove("oculto");
         var l = $("link-recarregar");
-        if(l) l.onclick = function(e){ e.preventDefault(); location.reload(); };
+        if(l) l.onclick = function(){
+          l.textContent = "Atualizando…";
+          var recarregar = function(){ location.reload(); };
+          if("serviceWorker" in navigator && navigator.serviceWorker.getRegistration){
+            navigator.serviceWorker.getRegistration().then(function(reg){
+              if(reg && reg.update) return reg.update();
+            }).then(recarregar).catch(recarregar);
+            setTimeout(recarregar, 2500);
+          }else recarregar();
+        };
       }
     }).catch(function(){});
 }
@@ -1212,8 +1361,447 @@ var _renderInicio = renderInicio;
 renderInicio = function(){ _renderInicio(); renderFiltros(); renderProtocolos(); };
 
 
+/* ================= fitcasa-2: hoje, dor, desafio, lembrete, compartilhar ================= */
+var SITE_URL = "https://jardeldasilvaesilva-maker.github.io/jardel-fit-casa/";
+if(!Array.isArray(estado.dor)) estado.dor = [];
+if(!estado.desafio || typeof estado.desafio !== "object") estado.desafio = { inicio:null, feitos:[] };
+if(!Array.isArray(estado.desafio.feitos)) estado.desafio.feitos = [];
+if(!estado.lembrete || typeof estado.lembrete !== "object")
+  estado.lembrete = { hora:"07:00", ativo:false, ultimoAviso:"" };
+
+var PLANO_DIA = [ /* segunda..domingo */
+  {id:"corpo-todo", rotulo:"Segunda · força"},
+  {id:"cardio", rotulo:"Terça · condicionamento leve"},
+  {id:"gluteos", rotulo:"Quarta · glúteos e pernas"},
+  {id:"mobilidade", rotulo:"Quinta · mobilidade"},
+  {id:"peito-bracos", rotulo:"Sexta · peito e braços"},
+  {id:"express", rotulo:"Sábado · curtinho"},
+  {id:"mobilidade", rotulo:"Domingo · descanso", descanso:true}
+];
+function protocoloPorId(id){
+  for(var i=0;i<PROTOCOLOS.length;i++) if(PROTOCOLOS[i].id===id) return PROTOCOLOS[i];
+  return PROTOCOLOS[0];
+}
+function planoDeHoje(data){
+  var idx = ((data || new Date()).getDay() + 6) % 7;
+  var plano = PLANO_DIA[idx];
+  return { plano:plano, protocolo:protocoloPorId(plano.id) };
+}
+function renderHoje(){
+  var h = planoDeHoje();
+  $("hoje-rotulo").textContent = "Treino de hoje · " + h.plano.rotulo;
+  if(h.plano.descanso){
+    $("hoje-titulo").textContent = "Hoje é descanso 🌿";
+    $("hoje-desc").textContent = "Descanso também faz parte do treino. Se quiser se mexer um pouco, faça Mobilidade e Alongamento bem leve, sem forçar.";
+    $("btn-hoje").textContent = "▶ Fazer mobilidade leve (opcional)";
+  }else{
+    $("hoje-titulo").textContent = "Hoje: " + h.protocolo.nome;
+    $("hoje-desc").textContent = h.protocolo.desc + " Cerca de " + h.protocolo.tempo
+      + " minutos, no seu nível " + nivelAtual().nome + ". Um toque e começa.";
+    $("btn-hoje").textContent = "▶ Começar o treino de hoje";
+  }
+}
+$("btn-hoje").onclick = function(){
+  var h = planoDeHoje();
+  selecionarProtocolo(h.protocolo.id, false);
+  comecarTreino(h.protocolo);
+};
+
+/* --- dor: troca exercícios que forçam a parte dolorida --- */
+var RISCO_DOR = {
+  joelho:["Agachamento Sumô","Afundo","Agachamento com Deslocamento Lateral",
+    "Sentar e Levantar da Cadeira","Mini Agachamento com Apoio","Esticar a Perna Sentado",
+    "Joelho Baixo Alternado","Perdigueiro (Bird Dog)","Prancha com Joelhos no Chão",
+    "Prancha Lateral com Joelhos","Glúteos Quatro Apoios Coice"],
+  lombar:["Elevação Pélvica no Banco","Elevação Pélvica com Pés no Banco",
+    "Glúteos Quatro Apoios Coice","Remada com Garrafa","Desenvolvimento Sentado",
+    "Prancha com Joelhos no Chão","Prancha Lateral com Joelhos","Perdigueiro (Bird Dog)",
+    "Gato-Vaca","Alongamento Geral Guiado","Afundo"],
+  ombro:["Flexão na Parede","Tríceps na Cadeira","Desenvolvimento Sentado",
+    "Remada com Garrafa","Empurrar à Frente Sentado","Prancha com Joelhos no Chão",
+    "Prancha Lateral com Joelhos","Perdigueiro (Bird Dog)","Dead Bug (Inseto Morto)",
+    "Rosca com Garrafa de Água"]
+};
+var SUBSTITUTOS_DOR = {
+  joelho:[BIB.marchaSentada,BIB.panturrilha,BIB.abducaoPe,BIB.deadBug,BIB.supinoSentado],
+  lombar:[BIB.marchaSentada,BIB.deadBug,BIB.panturrilha,BIB.supinoSentado,BIB.extensaoJoelho],
+  ombro:[BIB.marchaSentada,BIB.extensaoJoelho,BIB.panturrilha,BIB.abducaoPe,BIB.cardioMarcha]
+};
+function dorDoExercicio(nome){
+  for(var i=0;i<estado.dor.length;i++){
+    var parte = estado.dor[i];
+    if((RISCO_DOR[parte] || []).indexOf(nome) >= 0) return parte;
+  }
+  return null;
+}
+function exerciciosSeguros(exs){
+  var usados = {};
+  exs.forEach(function(e){ usados[e.nome] = true; });
+  return exs.map(function(e){
+    var parte = dorDoExercicio(e.nome);
+    if(!parte) return e;
+    var candidatos = SUBSTITUTOS_DOR[parte] || [];
+    var sub = null;
+    for(var i=0;i<candidatos.length;i++){
+      if(!dorDoExercicio(candidatos[i].nome) && !usados[candidatos[i].nome]){ sub = candidatos[i]; break; }
+    }
+    if(!sub) for(var j=0;j<candidatos.length;j++){
+      if(!dorDoExercicio(candidatos[j].nome)){ sub = candidatos[j]; break; }
+    }
+    if(!sub) return e;
+    usados[sub.nome] = true;
+    var copia = {}; for(var k in sub) copia[k] = sub[k];
+    copia.trocaDor = { original:e.nome, parte:parte };
+    return copia;
+  });
+}
+function renderDor(){
+  document.querySelectorAll(".dor-opcao").forEach(function(b){
+    b.classList.toggle("ativo", estado.dor.indexOf(b.getAttribute("data-dor")) >= 0);
+  });
+  $("dor-status").textContent = estado.dor.length
+    ? "Ativo para: " + estado.dor.join(", ") + ". No treino guiado, os exercícios que forçam "
+      + (estado.dor.length > 1 ? "essas partes serão trocados" : "essa parte serão trocados")
+      + " por opções mais seguras, com aviso na tela."
+    : "Nenhuma dor marcada. Se hoje estiver doendo, marque acima antes de começar.";
+}
+document.querySelectorAll(".dor-opcao").forEach(function(b){
+  b.onclick = function(){
+    var parte = b.getAttribute("data-dor");
+    var i = estado.dor.indexOf(parte);
+    if(i >= 0) estado.dor.splice(i,1); else estado.dor.push(parte);
+    salvar(); renderDor();
+    toast(i >= 0 ? "Dor no(a) " + parte + " desmarcada." : "Certo: vou proteger seu/sua " + parte + " hoje.");
+  };
+});
+$("btn-dor-limpar").onclick = function(){
+  estado.dor = []; salvar(); renderDor(); toast("Sem dor marcada. Bora treinar!");
+};
+
+/* --- desafio de 7 dias --- */
+var DESAFIO = [
+  {id:"express", rotulo:"Express"}, {id:"mobilidade", rotulo:"Mobilidade"},
+  {id:"cadeira", rotulo:"Cadeira"}, {id:"cardio", rotulo:"Cardio leve"},
+  {id:"express", rotulo:"Express"}, {id:"corpo-todo", rotulo:"Corpo todo"},
+  {id:"mobilidade", rotulo:"Mobilidade"}
+];
+function desafioDiaAtual(){
+  for(var i=0;i<7;i++) if(estado.desafio.feitos.indexOf(i+1) < 0) return i+1;
+  return 0; /* 0 = concluído */
+}
+function renderDesafio(){
+  var atual = desafioDiaAtual();
+  $("desafio-dias").innerHTML = DESAFIO.map(function(d,i){
+    var dia = i+1, feito = estado.desafio.feitos.indexOf(dia) >= 0;
+    return '<button class="desafio-dia' + (feito ? " feito" : "") + (dia === atual ? " atual" : "")
+      + '" data-dia="' + dia + '"><b>' + (feito ? "✓" : dia) + "</b>dia " + dia + "<br>" + esc(d.rotulo) + "</button>";
+  }).join("");
+  document.querySelectorAll(".desafio-dia").forEach(function(b){
+    b.onclick = function(){
+      var dia = Number(b.getAttribute("data-dia"));
+      var i = estado.desafio.feitos.indexOf(dia);
+      if(i >= 0){ estado.desafio.feitos.splice(i,1); salvar(); renderDesafio();
+        toast("Dia " + dia + " desmarcado."); }
+      else toast("Dia " + dia + ": " + protocoloPorId(DESAFIO[dia-1].id).nome
+        + ". Toque em começar/continuar para fazer.");
+    };
+  });
+  var feitos = estado.desafio.feitos.length;
+  if(atual === 0){
+    $("desafio-status").textContent = "🏆 Desafio concluído: 7 de 7 dias! Hábito criado. Pode recomeçar quando quiser.";
+    $("btn-desafio").textContent = "▶ Fazer mobilidade leve para comemorar";
+  }else if(feitos === 0 && !estado.desafio.inicio){
+    $("desafio-status").textContent = "Ainda não começou. Dia 1 é só o Express de 10 minutos.";
+    $("btn-desafio").textContent = "▶ Começar o desafio — dia 1";
+  }else{
+    $("desafio-status").textContent = feitos + " de 7 dias feitos. Próximo: dia " + atual
+      + " — " + protocoloPorId(DESAFIO[atual-1].id).nome + ".";
+    $("btn-desafio").textContent = "▶ Continuar o desafio — dia " + atual;
+  }
+  $("btn-desafio-reiniciar").classList.toggle("oculto", !(feitos || estado.desafio.inicio));
+}
+$("btn-desafio").onclick = function(){
+  var atual = desafioDiaAtual();
+  if(atual === 0){ comecarTreino(protocoloPorId("mobilidade")); return; }
+  if(!estado.desafio.inicio) estado.desafio.inicio = hojeISO();
+  salvar();
+  var p = protocoloPorId(DESAFIO[atual-1].id);
+  selecionarProtocolo(p.id, false);
+  comecarTreino(p, { desafioDia: atual });
+};
+$("btn-desafio-reiniciar").onclick = function(){
+  estado.desafio = { inicio:null, feitos:[] }; salvar(); renderDesafio();
+  toast("Desafio zerado. Dia 1 quando você quiser.");
+};
+
+/* --- lembrete --- */
+function renderLembrete(){
+  $("lembrete-hora").value = estado.lembrete.hora || "07:00";
+  $("btn-lembrete").textContent = estado.lembrete.ativo ? "Desativar lembrete" : "Ativar lembrete";
+  var temNotif = ("Notification" in window);
+  if(estado.lembrete.ativo){
+    $("lembrete-status").textContent = "Lembrete ativo para as " + estado.lembrete.hora + ". "
+      + (temNotif
+        ? "Aviso honesto: no site, a notificação só chega com o app/navegador aberto ou em segundo plano recente — não é alarme com o aparelho fechado. Para garantia total, use também o alarme do celular."
+        : "Neste aparelho o app não tem notificação própria: com o app aberto eu te aviso na tela; para lembrar com o app fechado, coloque um alarme no celular para as " + estado.lembrete.hora + ".");
+  }else{
+    $("lembrete-status").textContent = temNotif
+      ? "Desativado. No site, o aviso depende do app/navegador aberto — não prometo aviso com tudo fechado."
+      : "Desativado. Neste aparelho não há notificação do app; o aviso aparece com o app aberto, e o alarme do celular garante o horário.";
+  }
+}
+function dispararLembrete(){
+  var h = planoDeHoje();
+  var titulo = "Hora de treinar 💪";
+  var corpo = h.plano.descanso
+    ? "Hoje é descanso no Jardel Fit Casa. Mobilidade leve se quiser."
+    : "Hoje: " + h.protocolo.nome + " no Jardel Fit Casa. Um toque e começa.";
+  estado.lembrete.ultimoAviso = hojeISO(); salvar();
+  if(("Notification" in window) && Notification.permission === "granted"){
+    try{ new Notification(titulo, { body: corpo, icon:"icon-192.png" }); return; }catch(e){}
+  }
+  toast(titulo + " " + corpo);
+}
+function checarLembrete(agora){
+  if(!estado.lembrete.ativo || !estado.lembrete.hora) return false;
+  agora = agora || new Date();
+  var hhmm = String(agora.getHours()).padStart(2,"0") + ":" + String(agora.getMinutes()).padStart(2,"0");
+  if(hhmm === estado.lembrete.hora && estado.lembrete.ultimoAviso !== hojeISO(agora)){
+    dispararLembrete(); return true;
+  }
+  return false;
+}
+$("btn-lembrete").onclick = function(){
+  if(estado.lembrete.ativo){
+    estado.lembrete.ativo = false; salvar(); renderLembrete();
+    toast("Lembrete desativado."); return;
+  }
+  estado.lembrete.hora = $("lembrete-hora").value || "07:00";
+  estado.lembrete.ativo = true; salvar(); renderLembrete();
+  if(("Notification" in window) && Notification.permission === "default"){
+    Notification.requestPermission().then(function(){ renderLembrete(); }).catch(function(){});
+  }
+  toast("Lembrete ativo para as " + estado.lembrete.hora + ".");
+  checarLembrete();
+};
+$("lembrete-hora").addEventListener("change", function(){
+  estado.lembrete.hora = this.value || "07:00"; salvar(); renderLembrete();
+});
+setInterval(function(){ checarLembrete(); }, 30000);
+
+/* --- compartilhar o app --- */
+function textoCompartilharApp(){
+  return "💪 Conhece o Jardel Fit Casa? Treino em casa para homens e mulheres, sem equipamento, "
+    + "com vídeo em cada exercício e treino guiado passo a passo.\n\n"
+    + "📱 Android (APK): " + APK_URL + "\n"
+    + "🌐 Site/iPhone: " + SITE_URL;
+}
+function copiarTextoApp(){
+  var texto = textoCompartilharApp();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(texto).then(function(){
+      toast("Texto copiado. É só colar no WhatsApp."); return true;
+    }).catch(function(){ toast(texto); return false; });
+  }
+  toast(texto); return Promise.resolve(false);
+}
+$("btn-compartilhar-app").onclick = function(){
+  var texto = textoCompartilharApp();
+  if(navigator.share){
+    navigator.share({ title:"Jardel Fit Casa", text:texto }).catch(function(){});
+  }else{
+    window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+  }
+};
+$("btn-copiar-app").onclick = copiarTextoApp;
+
+/* --- ligações com o guiado/conclusão/início --- */
+var _comecarTreino = comecarTreino;
+comecarTreino = function(protocolo, opts){
+  _comecarTreino(protocolo);
+  if(treino){
+    treino.exs = exerciciosSeguros(treino.exs);
+    treino.desafioDia = (opts && opts.desafioDia) || null;
+    if(treino.fase === "exercicio") mostrarEtapa();
+  }
+};
+var _mostrarEtapa2 = mostrarEtapa;
+mostrarEtapa = function(){
+  _mostrarEtapa2();
+  var box = $("aviso-troca");
+  if(treino && treino.fase === "exercicio"){
+    var ex = treino.exs[treino.exIdx];
+    if(ex && ex.trocaDor){
+      box.innerHTML = "⚠️ <b>Trocado por causa da dor no(a) " + esc(ex.trocaDor.parte) + ":</b> "
+        + "em vez de “" + esc(ex.trocaDor.original) + "”, faça <b>" + esc(ex.nome)
+        + "</b>, que não força essa parte.";
+      box.classList.remove("oculto"); return;
+    }
+  }
+  box.classList.add("oculto"); box.innerHTML = "";
+};
+var _concluirTreino = concluirTreino;
+concluirTreino = function(completo){
+  var dia = treino ? treino.desafioDia : null;
+  _concluirTreino(completo);
+  if(completo && dia && estado.desafio.feitos.indexOf(dia) < 0){
+    estado.desafio.feitos.push(dia);
+    estado.desafio.feitos.sort(function(a,b){ return a-b; });
+    salvar();
+    toast("✓ Dia " + dia + " do desafio marcado! " + estado.desafio.feitos.length + " de 7.");
+  }
+  renderDesafio(); renderHoje();
+};
+var _renderInicio2 = renderInicio;
+renderInicio = function(){
+  _renderInicio2(); renderHoje(); renderDor(); renderDesafio(); renderLembrete();
+};
+
+/* ================= objetivo, progressão, hábitos, medidas/foto ================= */
+if(!estado.objetivo) estado.objetivo = "corpo-todo";
+if(!Array.isArray(estado.medidas)) estado.medidas = [];
+if(!estado.habitos || typeof estado.habitos !== "object") estado.habitos = {};
+var OBJETIVOS = {
+  "gluteos":{protocolo:"gluteos", nome:"Glúteos",
+    texto:"Foco em glúteos e pernas 2x por semana (segunda/quarta no plano), com corpo todo nos outros dias para o visual ficar proporcional."},
+  "barriga":{protocolo:"core", nome:"Barriga / core",
+    texto:"Core forte melhora postura e cintura, mas barriga também depende de caminhada, sono e comida — abdominal sozinho não queima gordura localizada."},
+  "bracos":{protocolo:"peito-bracos", nome:"Braços",
+    texto:"Peito, ombros e braços com parede, cadeira e garrafas. Quando ficar fácil, encha mais as garrafas ou desça mais devagar."},
+  "corpo-todo":{protocolo:"corpo-todo", nome:"Corpo todo",
+    texto:"O caminho mais completo: todos os grandes músculos pelo menos 2 dias por semana, como recomendam OMS e Ministério da Saúde."}
+};
+function renderObjetivo(){
+  document.querySelectorAll(".objetivo").forEach(function(b){
+    b.classList.toggle("ativo", b.getAttribute("data-objetivo") === estado.objetivo);
+  });
+  var o = OBJETIVOS[estado.objetivo] || OBJETIVOS["corpo-todo"];
+  $("objetivo-status").textContent = o.nome + ": " + o.texto;
+}
+document.querySelectorAll(".objetivo").forEach(function(b){
+  b.onclick = function(){
+    estado.objetivo = b.getAttribute("data-objetivo"); salvar(); renderObjetivo();
+    selecionarProtocolo(OBJETIVOS[estado.objetivo].protocolo, false);
+    toast("Objetivo: " + OBJETIVOS[estado.objetivo].nome + ". Protocolo pronto abaixo.");
+  };
+});
+function renderProgressao(){
+  var feitos = estado.historico.filter(function(h){ return h.completo; }).length;
+  $("progressao-status").textContent = "Você está no nível " + nivelAtual().nome
+    + " (" + nivelAtual().det + ") e já concluiu " + feitos + " treino(s) completo(s). "
+    + (estado.nivel === "avancado"
+      ? "No avançado, progrida com variação mais difícil e mochila com livros."
+      : "Quando completar 2 treinos seguidos com folga, some +2 repetições; persistindo fácil, suba de nível.");
+  $("btn-subir-nivel").textContent = estado.nivel === "avancado"
+    ? "Você já está no nível Avançado 🏆" : "Ficou fácil — subir de nível";
+}
+$("btn-subir-nivel").onclick = function(){
+  var ordem = ["iniciante","intermediario","avancado"];
+  var i = ordem.indexOf(estado.nivel);
+  if(i >= 2){ toast("Já está no Avançado. Progrida com mochila e variação difícil."); return; }
+  estado.nivel = ordem[i+1]; estado.descanso = NIVEIS[estado.nivel].descanso; salvar();
+  renderNiveis(); renderExercicios(); renderEstimativa(); renderProgressao(); renderHoje();
+  toast("Nível " + NIVEIS[estado.nivel].nome + " ativado: " + NIVEIS[estado.nivel].det);
+};
+var HABITOS = [
+  ["proteina","🍳 Proteína hoje","ovo, frango, peixe, feijão ou iogurte em cada refeição"],
+  ["agua","💧 Água hoje","água ao longo do dia, sem esperar a sede apertar"],
+  ["sono","😴 Sono em dia","dormir bem: é no descanso que o músculo se reconstrói"],
+  ["caminhada","🚶 Mexi o corpo hoje","caminhada ou cardio leve conta para o resultado"]
+];
+function renderHabitos(){
+  var hoje = hojeISO();
+  var feitos = estado.habitos[hoje] || [];
+  $("habitos").innerHTML = "";
+  HABITOS.forEach(function(h){
+    var b = document.createElement("button");
+    b.className = "habito" + (feitos.indexOf(h[0]) >= 0 ? " feito" : "");
+    b.innerHTML = '<span class="caixa">' + (feitos.indexOf(h[0]) >= 0 ? "✓" : "") + "</span>"
+      + "<span><b>" + esc(h[1]) + "</b><br><small style='color:var(--mut)'>" + esc(h[2]) + "</small></span>";
+    b.onclick = function(){
+      var lista = estado.habitos[hoje] || (estado.habitos[hoje] = []);
+      var i = lista.indexOf(h[0]);
+      if(i >= 0) lista.splice(i,1); else lista.push(h[0]);
+      salvar(); renderHabitos();
+    };
+    $("habitos").appendChild(b);
+  });
+}
+function renderMedidas(){
+  var box = $("medidas-lista");
+  if(!estado.medidas.length){
+    $("medidas-status").textContent = "Nenhuma medida salva ainda. A primeira é a foto do ponto de partida.";
+    box.innerHTML = "";
+  }else{
+    var ult = estado.medidas[estado.medidas.length-1];
+    $("medidas-status").textContent = "Última medida: " + fmtData(ult.data) + ". Compare a cada 2–4 semanas, sem neura diária.";
+    box.innerHTML = '<ul class="lista">' + estado.medidas.slice(-4).reverse().map(function(m){
+      var partes = [];
+      if(m.peso) partes.push(m.peso + " kg");
+      if(m.cintura) partes.push("cintura " + m.cintura + " cm");
+      if(m.quadril) partes.push("quadril " + m.quadril + " cm");
+      if(m.braco) partes.push("braço " + m.braco + " cm");
+      return '<li class="hist-item"><span><b>' + fmtData(m.data) + "</b></span>"
+        + '<span class="quando">' + esc(partes.join(" · ")) + "</span></li>";
+    }).join("") + "</ul>";
+  }
+  var foto = estado.fotoProgresso;
+  $("foto-box").innerHTML = foto && foto.img
+    ? '<img class="foto-progresso" alt="Foto de progresso guardada neste aparelho" src="' + foto.img + '">'
+      + '<p class="status-box">Foto de ' + fmtData(foto.data) + ', guardada só neste aparelho.</p>'
+      + '<button class="btn-sec" id="btn-apagar-foto">Apagar foto</button>'
+    : "";
+  var apagar = $("btn-apagar-foto");
+  if(apagar) apagar.onclick = function(){
+    delete estado.fotoProgresso; salvar(); renderMedidas(); toast("Foto apagada deste aparelho.");
+  };
+}
+$("btn-salvar-medidas").onclick = function(){
+  var m = { data: hojeISO(),
+    peso: $("med-peso").value || "", cintura: $("med-cintura").value || "",
+    quadril: $("med-quadril").value || "", braco: $("med-braco").value || "" };
+  if(!m.peso && !m.cintura && !m.quadril && !m.braco){
+    toast("Preencha pelo menos uma medida."); return;
+  }
+  estado.medidas = estado.medidas.filter(function(x){ return x.data !== m.data; });
+  estado.medidas.push(m); salvar(); renderMedidas();
+  toast("Medidas de hoje salvas neste aparelho.");
+};
+$("foto-input").addEventListener("change", function(){
+  var arquivo = this.files && this.files[0];
+  if(!arquivo) return;
+  var leitor = new FileReader();
+  leitor.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var escala = Math.min(1, 600 / Math.max(img.width, img.height));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * escala);
+        canvas.height = Math.round(img.height * escala);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        estado.fotoProgresso = { data: hojeISO(), img: canvas.toDataURL("image/jpeg", 0.72) };
+        salvar(); renderMedidas();
+        toast("Foto guardada só neste aparelho.");
+      }catch(e){ toast("Não consegui guardar essa foto neste aparelho."); }
+    };
+    img.src = leitor.result;
+  };
+  leitor.readAsDataURL(arquivo);
+  this.value = "";
+});
+var _renderInicio3 = renderInicio;
+renderInicio = function(){
+  _renderInicio3(); renderObjetivo(); renderProgressao(); renderHabitos(); renderMedidas();
+};
+var _concluirTreino2 = concluirTreino;
+concluirTreino = function(completo){
+  _concluirTreino2(completo); renderProgressao();
+};
+
 renderInicio();
 checarAtualizacao();
+checarLembrete();
 if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
   navigator.serviceWorker.register("sw.js").catch(function(){});
 }
