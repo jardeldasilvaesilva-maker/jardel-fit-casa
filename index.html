@@ -265,7 +265,7 @@ img{max-width:100%}
 .resumo-semana-img{width:100%;border-radius:16px;margin-top:12px;border:1px solid var(--line)}
 @media(max-width:360px){.rapido b{font-size:15px}.vez-dupla .vez{font-size:21px}}
 
-/* fitcasa-4: intensidade 1 a 5 */
+/* fitcasa-5: intensidade 1 a 5 */
 .intensidade{display:flex;align-items:center;gap:9px;margin-top:10px;flex-wrap:wrap}
 .intensidade .int-rot{font-weight:800;font-size:14px}
 .int-barras{display:inline-flex;align-items:flex-end;gap:3px}
@@ -284,7 +284,7 @@ img{max-width:100%}
 .int-explica{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-top:10px;color:var(--mut);font-size:14px;line-height:1.55}
 .int-explica b{color:var(--txt)}
 
-/* fitcasa-4: 3 abas embaixo + respiro */
+/* fitcasa-5: 3 abas embaixo + respiro */
 body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .secao{margin-top:34px}
 .secao>h2{font-size:23px}
@@ -694,7 +694,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 <script>
 "use strict";
 /* ================= dados ================= */
-var APP_VERSAO = "fitcasa-4";
+var APP_VERSAO = "fitcasa-5";
 var APK_URL = "https://jardeldasilvaesilva-maker.github.io/jardel-fit-casa/Jardel-Fit-Casa.apk";
 
 var NIVEIS = {
@@ -2446,7 +2446,7 @@ renderInicio = function(){
   renderRecomeco(); renderResumoSemana(); renderLembreteManha();
 };
 
-/* ================= fitcasa-4: intensidade 1 a 5 =================
+/* ================= fitcasa-5: intensidade 1 a 5 =================
    Intensidade BASE = esforço do protocolo no nível Intermediário,
    julgada pelo tipo de exercício, quantidade, séries e tempo.
    Nenhum protocolo nasce 5: é tudo baixo impacto e sem equipamento.
@@ -2560,7 +2560,7 @@ renderInicio = function(){
   renderDetalheIntensidade();
 };
 
-/* ================= fitcasa-4: 3 abas (Treinar / Progresso / Mais) =================
+/* ================= fitcasa-5: 3 abas (Treinar / Progresso / Mais) =================
    Nenhuma função some: só muda de lugar. Guiado continua tela cheia. */
 var ABAS = {
   treinar:["treino-hoje","card-recomeco","btn-cinco-treinar","secao-desafio",
