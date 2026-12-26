@@ -694,7 +694,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 <script>
 "use strict";
 /* ================= dados ================= */
-var APP_VERSAO = "fitcasa-5";
+var APP_VERSAO = "fitcasa-6";
 var APK_URL = "https://jardeldasilvaesilva-maker.github.io/jardel-fit-casa/Jardel-Fit-Casa.apk";
 
 var NIVEIS = {
@@ -2634,5 +2634,12 @@ if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
   navigator.serviceWorker.register("sw.js").catch(function(){});
 }
 </script>
-</body>
+<script>/* atalhos-icone-fitcasa */
+(function(){try{var a=new URLSearchParams(location.search).get('atalho');if(!a)return;
+document.documentElement.dataset.atalho=a;var map={hoje:'treino-hoje',protocolos:'secao-protocolos',desafio:'secao-desafio'};
+var id=map[a];if(!id)return;var n=0;
+var t=setInterval(function(){n++;var el=document.getElementById(id);
+ if(el){el.scrollIntoView({block:'start'});clearInterval(t);}
+ if(n>40)clearInterval(t);},150);}catch(e){}})();
+</script></body>
 </html>

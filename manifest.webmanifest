@@ -49,5 +49,46 @@
       "form_factor": "narrow",
       "label": "Jardel Fit Casa — funções principais"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Treino de hoje",
+      "short_name": "Treino hoje",
+      "description": "Abrir direto no treino de hoje",
+      "url": "./index.html?atalho=hoje",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Protocolos",
+      "short_name": "Protocolos",
+      "description": "Ver todos os protocolos de treino em casa",
+      "url": "./index.html?atalho=protocolos",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Desafio 7 dias",
+      "short_name": "Desafio 7 dias",
+      "description": "Abrir direto no desafio de 7 dias",
+      "url": "./index.html?atalho=desafio",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
