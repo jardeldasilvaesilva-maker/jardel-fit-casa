@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.ViewGroup;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -46,6 +47,10 @@ public class MainActivity extends Activity {
         s.setCacheMode(WebSettings.LOAD_DEFAULT);     // offline depois da 1ª abertura
         s.setAllowFileAccess(true);
 
+        web.addJavascriptInterface(new Object(){
+            @JavascriptInterface public int apkVersionCode(){return ApkUpdater.versionCode(MainActivity.this);}
+            @JavascriptInterface public void updateApk(String url){ApkUpdater.downloadAndInstall(MainActivity.this,url,(pct,st)->runOnUiThread(()->web.evaluateJavascript("window.__apkUpd&&__apkUpd("+pct+",'"+st+"')",null)));}
+        },"AndroidBridge");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(
