@@ -694,7 +694,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 <script>
 "use strict";
 /* ================= dados ================= */
-var APP_VERSAO = "fitcasa-6";
+var APP_VERSAO = "fitcasa-7";
 var APK_URL = "https://jardeldasilvaesilva-maker.github.io/jardel-fit-casa/Jardel-Fit-Casa.apk";
 
 var NIVEIS = {
@@ -783,7 +783,7 @@ function carregar(){
   }catch(e){}
   return { nivel:"iniciante", descanso:60, historico:[] };
 }
-function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(estado)); }catch(e){} }
+function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(estado)); }catch(e){} if(window.__protegeDados)__protegeDados(); }
 var estado = carregar();
 if(!NIVEIS[estado.nivel]) estado.nivel = "iniciante";
 if(!Array.isArray(estado.historico)) estado.historico = [];
@@ -2641,5 +2641,15 @@ var id=map[a];if(!id)return;var n=0;
 var t=setInterval(function(){n++;var el=document.getElementById(id);
  if(el){el.scrollIntoView({block:'start'});clearInterval(t);}
  if(n>40)clearInterval(t);},150);}catch(e){}})();
-</script></body>
+</script><script>/* protecao dos dados: pede armazenamento persistente no primeiro salvamento (web.dev offline-data) */
+(function(){var feito=false;window.__protegeDados=function(){if(feito)return;feito=true;
+function mostra(t){try{var d=document.createElement("div");d.textContent=t;d.setAttribute("role","status");
+d.style.cssText="position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:99999;background:rgba(20,24,32,.92);color:#fff;padding:7px 14px;border-radius:999px;font:600 12px system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.35);white-space:nowrap";
+document.body.appendChild(d);setTimeout(function(){d.remove()},7000)}catch(e){}}
+if(!navigator.storage||!navigator.storage.persist){mostra("🛡️ Dados ainda não protegidos");return}
+navigator.storage.persisted().then(function(p){return p||navigator.storage.persist()})
+.then(function(p){mostra(p?"🔒 Dados protegidos neste aparelho":"🛡️ Dados ainda não protegidos")})
+.catch(function(){mostra("🛡️ Dados ainda não protegidos")});};})();
+</script>
+</body>
 </html>
